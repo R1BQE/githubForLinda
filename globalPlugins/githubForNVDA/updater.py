@@ -90,7 +90,7 @@ def _install(result):
 			os.remove(path)
 		except OSError:
 			pass
-	if gui.messageBox(_("Update installed. Restart NVDA now?"), _("GitHub for Linda"), wx.YES_NO) == wx.YES:
+	if gui.messageBox(_("Update installed. Restart Linda now?"), _("GitHub for Linda"), wx.YES_NO) == wx.YES:
 		nvdaCore.restart()
 
 
@@ -99,9 +99,9 @@ def check(manual=False):
 	global _busy
 	if globalVars.appArgs.secure or _busy:
 		return
-	if any(a.name == "githubForNVDA" and a.isPendingInstall for a in addonHandler.getAvailableAddons()):
+	if any(a.name == "githubForLinda" and a.isPendingInstall for a in addonHandler.getAvailableAddons()):
 		if manual:
-			say(_("An update is already installed. Restart NVDA to use it."))
+			say(_("An update is already installed. Restart Linda to use it."))
 		return
 	_busy = True
 
