@@ -13,6 +13,8 @@ Do not install the source ZIP from the repository's Code menu; it is not the add
 
 ## First startup checks
 
+The current test build writes startup checkpoints to the Linda log. Search for `GitHub for Linda: startup stage` and `GitHub for Linda: delayed startup`. The last checkpoint identifies how far initialization got; an exception traceback immediately after it identifies the failing operation. If the add-on fails to load before its constructor starts, there may be no checkpoint, but Linda should still record the Python import traceback.
+
 1. After restart, check that Linda starts normally and that the log has no import or plugin-initialization error for `githubForLinda`.
 2. Open Linda's Preferences menu and check for **GitHub for Linda**.
 3. Open Input Gestures and verify that the add-on category and its scripts are listed.
