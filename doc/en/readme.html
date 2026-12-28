@@ -26,8 +26,8 @@ a { color: #0b4fb3; }
 </head>
 <body>
 <h1>GitHub for Linda: Porting status and user guide</h1>
-<p>GitHub for Linda is a work-in-progress Linux port of the GitHub for NVDA add-on. The GitHub API and most feature code are inherited from upstream, but the Linux port is not yet validated in Linda and is not currently installable. wxGTK dialog accessibility, background task lifecycle, and packaging still need real-world testing.</p>
-<p>This document describes the inherited feature set for development reference. Do not use it as an installation guide yet. Once the Linda port is ready, commands will be configurable through Linda's Input Gestures settings. See <a href="#nokey">Commands and their shortcuts</a>.</p>
+<p>GitHub for Linda is a work-in-progress Linux port of the GitHub for NVDA add-on. A Linux test package can now be installed in Linda, but the port is not production-ready. wxGTK dialog accessibility, background task lifecycle, and real-world operation still need testing.</p>
+<p>This document describes the inherited feature set. Use the CI-generated `.nvda-addon` only for controlled testing, not as a stable release. Commands are configurable through Linda's Input Gestures settings. See <a href="#nokey">Commands and their shortcuts</a>.</p>
 <ul>
 <li>Compatibility: not yet runtime-validated on Linda.</li>
 <li>Author: Mahadeesh</li>
@@ -278,7 +278,7 @@ a { color: #0b4fb3; }
 <p>Send Feedback to Developer in the main menu sends your text encrypted, so only the developer can read it. GitHub shows that your account sent something. A reply, like a notification from the developer, opens by itself within a few minutes while Linda is running.</p>
 <h2 id="downloads">Download Counts and updates</h2>
 <p>Download Counts in the main menu shows how often the release files of repositories you add have been downloaded. Press Enter for details and Delete to remove a repository. The details window has a Copy Details button. The sort order and how often to check in the background are in Linda Settings, GitHub for Linda.</p>
-<p>The update checker now queries the GitHub for Linda fork and rejects bundles that do not declare Linux support. Automatic installation is not a supported workflow until a Linda-compatible package is published and tested.</p>
+<p>The update checker now queries the GitHub for Linda fork and rejects bundles that do not declare Linux support. Automatic update installation still needs runtime testing on Linda.</p>
 <h2 id="contact">Contact to Developer</h2>
 <p>If you face any bugs or issues, or have a suggestion for GitHub for Linda, please contact me:</p>
 <ul>
