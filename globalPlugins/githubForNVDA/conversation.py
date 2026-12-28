@@ -1,4 +1,4 @@
-# GitHub for NVDA
+# GitHub for Linda
 # Copyright (C) 2025-2026 Mahadeesh and contributors
 # This file is covered by the GNU General Public License, version 2.
 # See the file LICENSE for more details.
@@ -1335,7 +1335,7 @@ def parse_template(filename, content):
 			return parse_form_template(filename, content)
 		return parse_markdown_template(filename, content)
 	except Exception:
-		log.debugWarning("GitHub for NVDA: could not read issue template %s", filename, exc_info=True)
+		log.debugWarning("GitHub for Linda: could not read issue template %s", filename, exc_info=True)
 		return None
 
 
