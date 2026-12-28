@@ -80,14 +80,14 @@ Linda's add-on loader treats a manifest without a `platforms` entry as Windows-o
 ## Implemented Linux fixes
 
 - The bundled User Guide menu entry now opens the local HTML file through Python's registered desktop browser instead of calling the Windows-only `os.startfile`. Failure is logged and announced.
-- Linux token storage now uses libsecret/Secret Service, with no plaintext fallback. The backend has three isolated unit tests; the CI run passed. A real desktop keyring unlock/store/delete test in Linda is still required.
+- Linux token storage now uses libsecret/Secret Service, with no plaintext fallback. The backend and the platform token-store/migration logic have isolated unit tests; CI runs both suites. A real desktop keyring unlock/store/delete test in Linda is still required.
 - The update checker now queries this fork rather than upstream githubForNVDA, verifies that a downloaded bundle declares support for the current platform, and uses the distinct `githubForLinda` add-on identity.
 - The user-facing product label and manifest identity are now GitHub for Linda. Internal Python package/config names remain unchanged to preserve existing settings and code imports.
 - Download filename sanitization now follows POSIX filename rules on Linux instead of unnecessarily applying Windows reserved-name and character restrictions.
 
 ## Linux credential backend implementation
 
-The Linux token backend is implemented in `globalPlugins/githubForNVDA/linux_secret.py` using the libsecret GI API and the desktop Secret Service. It is selected by `TokenStore` on Linux; Windows continues to use DPAPI.
+The platform-neutral `TokenStore` is isolated in `globalPlugins/githubForNVDA/credentials.py`. It delegates Linux operations to `linux_secret.py` (libsecret GI or `secret-tool`) and retains DPAPI on Windows.
 
 Runtime requirements on Debian-family desktops:
 
@@ -99,8 +99,8 @@ The backend uses the standard `org.freedesktop.Secret.Generic` schema and Secret
 
 The old `gh_token.txt` legacy token is migrated only after Secret Service confirms a successful store, then the plaintext file is removed. The Windows DPAPI file `gh_token.dat` is deliberately left untouched on Linux because it cannot be decrypted there.
 
-Unit tests for the backend live in `tests/test_linux_secret.py`; the opt-in CI check runs them without requiring a real desktop keyring.
+Unit tests live in `tests/test_linux_secret.py` and `tests/test_credentials.py`; the opt-in CI check runs them without requiring a real desktop keyring.
 
 
 
-The Linux credential CI check now runs four mocked unit tests and also installs the real Ubuntu libsecret bindings/tools to verify that the backend can initialize against the system runtime. This validates the Python/GI interface, not a live user keyring or Linda's exact Nix runtime.
+The Linux credential CI check now runs nine mocked unit tests and also installs the real Ubuntu libsecret bindings/tools to verify that the backend can initialize against the system runtime. This validates the Python/GI interface, not a live user keyring or Linda's exact Nix runtime.
