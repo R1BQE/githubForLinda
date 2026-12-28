@@ -1,9 +1,9 @@
-# GitHub for NVDA
+# GitHub for Linda
 # Copyright (C) 2025-2026 Mahadeesh and contributors
 # This file is covered by the GNU General Public License, version 2.
 # See the file LICENSE for more details.
 
-"""GitHub for NVDA: manage GitHub with your screen reader."""
+"""GitHub for Linda: manage GitHub with your screen reader."""
 
 import time
 
@@ -23,7 +23,7 @@ from .core import close_session, has_token, register_prefs, shutdown  # noqa: E4
 
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	# Translators: the category of this add-on's commands in the Input gestures dialog.
-	scriptCategory = _("GitHub for NVDA")
+	scriptCategory = _("GitHub for Linda")
 
 	def __init__(self):
 		super().__init__()
@@ -62,15 +62,15 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		listener.start()
 
 	def _addPreferencesMenuItem(self):
-		"""NVDA menu, Preferences, GitHub for NVDA: opens the add-on's main menu."""
+		"""NVDA menu, Preferences, GitHub for Linda: opens the add-on's main menu."""
 		try:
 			tray = gui.mainFrame.sysTrayIcon
 			# Translators: the item in NVDA's Preferences menu that opens the add-on's main menu.
-			self._prefsItem = tray.preferencesMenu.Append(wx.ID_ANY, _("GitHub for NVDA"))
+			self._prefsItem = tray.preferencesMenu.Append(wx.ID_ANY, _("GitHub for Linda"))
 			tray.Bind(wx.EVT_MENU, self._onPreferencesMenuItem, self._prefsItem)
 		except Exception:
 			self._prefsItem = None
-			log.debugWarning("GitHub for NVDA: could not add the Preferences menu item", exc_info=True)
+			log.debugWarning("GitHub for Linda: could not add the Preferences menu item", exc_info=True)
 
 	def _removePreferencesMenuItem(self):
 		if self._prefsItem is None:
@@ -80,7 +80,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			tray.Unbind(wx.EVT_MENU, source=self._prefsItem)
 			tray.preferencesMenu.Remove(self._prefsItem)
 		except Exception:
-			log.debugWarning("GitHub for NVDA: could not remove the Preferences menu item", exc_info=True)
+			log.debugWarning("GitHub for Linda: could not remove the Preferences menu item", exc_info=True)
 		self._prefsItem = None
 
 	def _onPreferencesMenuItem(self, event):
@@ -104,14 +104,14 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			shutdown()
 			close_session()
 		except Exception:
-			log.error("GitHub for NVDA: error while shutting down", exc_info=True)
+			log.error("GitHub for Linda: error while shutting down", exc_info=True)
 		super().terminate()
 
 	def _guard(self, function):
 		"""Only one add-on window tree at a time."""
 		from .core import open_window_count
 		if self._open or open_window_count() or time.monotonic() < self._quiet_until:
-			ui.message(_("GitHub for NVDA is already open."))
+			ui.message(_("GitHub for Linda is already open."))
 			return
 		self._open = True
 		started = time.monotonic()
@@ -123,7 +123,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			if time.monotonic() - started < 1.0:
 				self._quiet_until = time.monotonic() + 2.0
 		except Exception:
-			log.error("GitHub for NVDA: window failed", exc_info=True)
+			log.error("GitHub for Linda: window failed", exc_info=True)
 			ui.message(_("Something went wrong. See the NVDA log for details."))
 		finally:
 			self._open = False
@@ -136,12 +136,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			if should_show():
 				show_whats_new(gui.mainFrame)
 		except Exception:
-			log.error("GitHub for NVDA: the What's New window failed", exc_info=True)
+			log.error("GitHub for Linda: the What's New window failed", exc_info=True)
 		open_main_dialog()
 
 	@scriptHandler.script(
 		# Translators: input help for the command that opens the main menu.
-		description=_("Opens the GitHub for NVDA main menu"),
+		description=_("Opens the GitHub for Linda main menu"),
 	)
 	def script_openMainMenu(self, gesture):
 		wx.CallAfter(self._guard, self._open_main_menu)
