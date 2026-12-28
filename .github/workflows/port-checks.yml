@@ -1,0 +1,91 @@
+name: Port checks and preview build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      task:
+        description: What to run
+        required: true
+        default: build
+        type: choice
+        options:
+          - check
+          - build
+          - all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: port-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Python syntax and repository checks
+    if: >-
+      github.event_name == 'workflow_dispatch' && (inputs.task == 'check' || inputs.task == 'all') ||
+      github.event_name == 'push' && (
+        contains(github.event.head_commit.message, '[test]') ||
+        contains(github.event.head_commit.message, '[build]') ||
+        contains(github.event.head_commit.message, '[all]')
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile all Python modules
+        run: python -m compileall -q globalPlugins
+      - name: Validate manifest
+        run: |
+          python - <<'PY'
+          import configparser
+          from pathlib import Path
+
+          manifest = configparser.ConfigParser()
+          if not manifest.read("manifest.ini", encoding="utf-8"):
+              raise SystemExit("manifest.ini is missing or unreadable")
+          required = ("name", "version", "minimumNVDAVersion", "lastTestedNVDAVersion")
+          missing = [key for key in required if not manifest.defaults().get(key)]
+          if missing:
+              raise SystemExit("Missing manifest fields: " + ", ".join(missing))
+          print("Manifest fields look valid.")
+          PY
+
+  build-preview:
+    name: Build source preview archive
+    if: >-
+      github.event_name == 'workflow_dispatch' && (inputs.task == 'build' || inputs.task == 'all') ||
+      github.event_name == 'push' && (
+        contains(github.event.head_commit.message, '[build]') ||
+        contains(github.event.head_commit.message, '[all]')
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile all Python modules
+        run: python -m compileall -q globalPlugins
+      - name: Create preview archive
+        run: |
+          mkdir -p dist
+          zip -r "dist/githubForLinda-preview-${GITHUB_SHA::12}.zip" \
+            manifest.ini globalPlugins doc LICENSE PORTING.md readme.md
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: githubForLinda-preview-${{ github.sha }}
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
