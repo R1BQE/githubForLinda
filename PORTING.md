@@ -2,7 +2,7 @@
 
 ## Current state
 
-This repository is a newly created fork of `Mahadeesh18/githubForNVDA`. At the initial porting audit, the Python package is still the upstream NVDA implementation. It is **not yet a working Linda add-on** and must not be installed as one.
+This repository is a newly created fork of `Mahadeesh18/githubForNVDA`. The code is a work-in-progress Linux/Linda port. A CI-built Linux test bundle is available for controlled installation, but the add-on is **not production-ready** and has not yet been validated in a live Linda session.
 
 The upstream implementation is substantial and should be adapted incrementally rather than rewritten. Preserve its GitHub REST/API behavior and feature coverage wherever possible, while replacing the NVDA/Windows integration.
 
@@ -57,21 +57,21 @@ Linda's source includes `linuxPlatform.ownGui`, which adapts NVDA's wx-based dia
 
 - Work on `main` unless the maintainer explicitly requests otherwise.
 - Keep upstream copyright and GPL-2.0 notices. Mark modified source files with a clear change notice and date as required by GPL-2.0.
-- Do not claim compatibility or publish an installable release until it has been tested on Linda.
+- Do not claim production compatibility or publish a stable release until it has been tested on Linda.
 - Keep this document and the user-facing README current as the port progresses.
 
-## CI and preview builds
+## CI and Linux test builds
 
 The workflow `.github/workflows/port-checks.yml` is intentionally opt-in on pushes to `main`.
 Use one of these exact markers in the commit subject:
 
 - `[test]` — Python syntax compilation and manifest sanity checks.
-- `[build]` — create and upload a source preview archive; also runs syntax compilation.
+- `[build]` — create and upload a `.nvda-addon` Linux test bundle; also runs syntax compilation.
 - `[all]` — run both jobs.
 
 A normal commit without one of these markers does not consume a runner beyond GitHub's skipped workflow event. The workflow can also be started manually from the Actions tab; choose `check`, `build`, or `all`.
 
-The build job creates a `.nvda-addon` test bundle containing `manifest.ini`, `globalPlugins`, and `doc`. CI validates the archive structure and Linux platform declaration. This is an installable test package, not a production release; runtime behavior still has to be verified on a real Linda desktop.
+The build job creates a `.nvda-addon` test bundle containing `manifest.ini`, `globalPlugins`, and `doc`. CI validates the archive structure and Linux platform declaration. Install it through Linda's add-on manager for runtime testing; this is not a production release.
 
 ## Linda manifest platform gate
 
