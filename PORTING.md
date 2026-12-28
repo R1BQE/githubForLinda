@@ -82,7 +82,7 @@ Linda's add-on loader treats a manifest without a `platforms` entry as Windows-o
 - The bundled User Guide menu entry now opens the local HTML file through Python's registered desktop browser instead of calling the Windows-only `os.startfile`. Failure is logged and announced.
 - Linux token storage now uses libsecret/Secret Service, with no plaintext fallback. The backend and the platform token-store/migration logic have isolated unit tests; CI runs both suites. A real desktop keyring unlock/store/delete test in Linda is still required.
 - The update checker now queries this fork rather than upstream githubForNVDA, verifies that a downloaded bundle declares support for the current platform, and uses the distinct `githubForLinda` add-on identity.
-- The user-facing product label and manifest identity are now GitHub for Linda. Internal Python package/config names remain unchanged to preserve existing settings and code imports.
+- The user-facing product label and manifest identity are now GitHub for Linda. The Python package now lives under `globalPlugins/githubForLinda`, avoiding module-name collisions with the upstream NVDA add-on if both are installed. The existing config section and data directory names remain unchanged to preserve user settings and data.
 - Download filename sanitization now follows POSIX filename rules on Linux instead of unnecessarily applying Windows reserved-name and character restrictions.
 
 ## Linux credential backend implementation
