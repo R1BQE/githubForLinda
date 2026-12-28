@@ -1,8 +1,8 @@
 # GitHub for Linda
 
-This repository is a **work in progress port** of [githubForNVDA](https://github.com/Mahadeesh18/githubForNVDA) for the Linda environment.
+This repository is a **work in progress Linux/Linda port** of [githubForNVDA](https://github.com/Mahadeesh18/githubForNVDA).
 
-<strong>It is not currently a working Linda add-on.</strong> The code is still the upstream NVDA implementation and depends on NVDA modules, wxPython, and Windows DPAPI for token encryption. Do not install or use it as a Linda add-on yet.
+<strong>It is not yet a working or installable Linda add-on.</strong> The first Linux adaptations are in progress (Secret Service token storage and desktop URL opening), but plugin startup, wxGTK dialogs, background workers, updater behavior, and packaging still require runtime validation. Do not install it as a Linda add-on yet.
 
 The goal is to preserve the upstream GitHub functionality while replacing its platform integration with Linda/Linux-native APIs and ensuring full keyboard and screen-reader accessibility.
 
@@ -30,9 +30,7 @@ See [PORTING.md](PORTING.md) for the initial technical audit, known blockers, an
 
 ## Installation
 
-1. Download the `.nvda-addon` file from the [Releases page](https://github.com/Mahadeesh18/githubForNVDA/releases).
-2. Press Enter on the downloaded file and confirm the installation.
-3. Restart NVDA.
+Installation is not available yet. The CI preview archive is a source snapshot, not an installable Linda add-on. An installable package will be published only after the Linux platform declaration, add-on lifecycle, accessibility, and packaging have been validated in Linda.
 
 ## Getting Started
 
@@ -168,7 +166,7 @@ GitHub provides only the number of downloads, not who downloaded the files.
 
 ## Updates
 
-The add-on checks GitHub for a new version when NVDA starts, and asks before installing it. You can turn this off, or check at any time, in the add-on settings.
+Automatic update checks are being redirected to this fork. Installing updates remains disabled as a supported workflow until a Linda-compatible `.nvda-addon` package and restart path have been tested.
 
 ## Settings and Configuration
 
@@ -186,7 +184,7 @@ Open NVDA menu > **Preferences** > **Settings** > **GitHub for NVDA**. You can c
 
 ## Privacy and Safety
 
-- Your token is stored encrypted for your Windows account.
+- On Linux, the token is stored in the desktop Secret Service (for example GNOME Keyring); there is no plaintext fallback. The Windows build continues to use DPAPI.
 - Your token is sent only to GitHub's API and upload servers.
 - Searches are not saved.
 - Deleting a repository, release or branch asks you to confirm first.
