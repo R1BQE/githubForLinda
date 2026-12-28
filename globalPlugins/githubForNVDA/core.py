@@ -103,14 +103,17 @@ _RESERVED_NAMES = {
 
 
 def safe_filename(name):
-	"""Make a string usable as a Windows file name."""
-	name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", str(name)).strip(" .")
-	if not name:
+	"""Return a safe local filename using the rules of the current platform."""
+	name = str(name)
+	if os.name == "nt":
+		name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name).strip(" .")
+		if name and name.split(".")[0].upper() in _RESERVED_NAMES:
+			name = "_" + name
+	else:
+		name = re.sub(r'[/\x00-\x1f]', "_", name).strip()
+	if not name or name in (".", ".."):
 		return "download"
-	if name.split(".")[0].upper() in _RESERVED_NAMES:
-		name = "_" + name
 	return name
-
 
 def unique_path(folder, name):
 	"""Return folder/name, adding ' (1)', ' (2)'... if it already exists."""
@@ -843,7 +846,7 @@ def has_token():
 
 API_ROOT = "https://api.github.com"
 UPLOADS_ROOT = "https://uploads.github.com"  # release files are uploaded here
-USER_AGENT = "GitHubForNVDA"
+USER_AGENT = "GitHubForLinda"
 API_VERSION = "2022-11-28"
 _RETRY_STATUS = frozenset({502, 503, 504})
 
