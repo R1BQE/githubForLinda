@@ -77,3 +77,7 @@ The uploaded preview is not an installable Linda add-on. It is a source snapshot
 
 Linda's add-on loader treats a manifest without a `platforms` entry as Windows-only. This fork currently retains the upstream manifest without `platforms = linux`, deliberately preventing Linda from treating the unfinished port as a supported Linux add-on. Add the Linux platform declaration only after the Linux-specific startup, credential storage, UI, and lifecycle paths are implemented and tested.
 
+## Implemented Linux fixes
+
+- The bundled User Guide menu entry now opens the local HTML file through Python's registered desktop browser instead of calling the Windows-only `os.startfile`. Failure is logged and announced.
+- The token store is still Windows-DPAPI-backed. This is the next critical integration task; do not enter a GitHub token until the Linux Secret Service backend is implemented and verified.
