@@ -86,7 +86,7 @@ def _install(result):
 				addon.requestRemove()
 	except Exception:
 		log.error("GitHub for Linda: update failed", exc_info=True)
-		say(_("The update could not be installed. See the NVDA log."))
+		say(_("The update could not be installed. See the Linda log."))
 		return
 	finally:
 		try:
