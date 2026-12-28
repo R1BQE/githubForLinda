@@ -23,9 +23,9 @@ Many feature modules construct wx dialogs and call NVDA speech or event APIs. Li
 
 ### Credential storage
 
-`core.py` implements token encryption with Windows DPAPI through `ctypes.WinDLL("crypt32")` and `kernel32`. This cannot run on Linux.
+The original Windows implementation uses DPAPI through `ctypes.WinDLL("crypt32")`. That path remains for Windows, but Linux now selects `linux_secret.py`, which uses libsecret/Secret Service.
 
-The Linux implementation must use an available desktop secret store (prefer Secret Service/libsecret when supported by the Linda runtime). If no secure backend is available, token saving must fail clearly and explain the requirement; never silently fall back to plaintext. Preserve the existing encrypted token data on disk during migration and do not overwrite or delete it until the new backend has successfully stored and verified the token.
+Linux token operations fail closed when libsecret bindings or a Secret Service provider are unavailable. The legacy plaintext `gh_token.txt` is removed only after a successful Secret Service write. The Windows DPAPI file `gh_token.dat` is never deleted or overwritten by the Linux path because Linux cannot decrypt it.
 
 ### Portable code worth preserving
 
@@ -80,9 +80,8 @@ Linda's add-on loader treats a manifest without a `platforms` entry as Windows-o
 ## Implemented Linux fixes
 
 - The bundled User Guide menu entry now opens the local HTML file through Python's registered desktop browser instead of calling the Windows-only `os.startfile`. Failure is logged and announced.
-- The token store is still Windows-DPAPI-backed. This is the next critical integration task; do not enter a GitHub token until the Linux Secret Service backend is implemented and verified.
-
-The first Linux URL-opening change is included in the next opt-in CI validation run.
+- Linux token storage now uses libsecret/Secret Service, with no plaintext fallback. The backend has three isolated unit tests; the CI run passed. A real desktop keyring unlock/store/delete test in Linda is still required.
+- The update checker now queries this fork rather than upstream githubForNVDA, preventing an automatic update from offering an upstream Windows-oriented package.
 
 ## Linux credential backend implementation
 
