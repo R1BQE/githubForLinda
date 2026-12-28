@@ -19,7 +19,7 @@ from .core import current_version, get_pref, gh, run_async, say
 
 addonHandler.initTranslation()
 
-REPO = "Mahadeesh18/githubForNVDA"
+REPO = "R1BQE/githubForLinda"
 _busy = False
 
 
