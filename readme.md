@@ -2,7 +2,7 @@
 
 This repository is a **work in progress Linux/Linda port** of [githubForNVDA](https://github.com/Mahadeesh18/githubForNVDA).
 
-<strong>It is not yet a working or installable Linda add-on.</strong> The first Linux adaptations are in progress (Secret Service token storage and desktop URL opening), but plugin startup, wxGTK dialogs, background workers, updater behavior, and packaging still require runtime validation. Do not install it as a Linda add-on yet.
+<strong>A Linux test package can now be installed in Linda, but the port is **not production-ready**. Secret Service token storage and desktop URL opening have been adapted; plugin startup, wxGTK dialogs, background workers, updater behavior, and screen-reader accessibility still require runtime validation. Install only for testing and report any failure.
 
 The goal is to preserve the upstream GitHub functionality while replacing its platform integration with Linda/Linux-native APIs and ensuring full keyboard and screen-reader accessibility.
 
@@ -30,7 +30,7 @@ See [PORTING.md](PORTING.md) for the initial technical audit, known blockers, an
 
 ## Installation
 
-Installation is not available yet. The CI preview archive is a source snapshot, not an installable Linda add-on. An installable package will be published only after the Linux platform declaration, add-on lifecycle, accessibility, and packaging have been validated in Linda.
+A test `.nvda-addon` bundle is produced by GitHub Actions. Open the latest successful run of **Port checks and Linda test package**, download the artifact named `githubForLinda-linux-test-...`, extract the `.nvda-addon` file, then install it through Linda's add-on manager. Restart Linda when prompted. This is a test build, not a stable release. Before testing, make sure a Secret Service provider is running; on Debian, `libsecret-tools` provides the `secret-tool` fallback if Linda cannot load the libsecret GI bindings. If startup fails, disable/remove the add-on from the add-on manager or restore Linda's previous state.
 
 ## Getting Started
 
