@@ -116,7 +116,9 @@ class TokenStore:
 					if os.path.exists(self.legacy_path):
 						with open(self.legacy_path, "r", encoding="utf-8") as file:
 							legacy_token = file.read().strip()
-						if legacy_token and not token and backend.save(legacy_token):
+						if legacy_token and not token:
+							if not backend.save(legacy_token):
+								return ""
 							self._remove(self.legacy_path)
 							token = legacy_token
 						elif legacy_token and legacy_token == token:
