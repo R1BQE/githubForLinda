@@ -17,6 +17,7 @@ import io
 import json
 import os
 import queueHandler
+import sys
 import re
 import requests
 import threading
@@ -553,7 +554,7 @@ def dpapi_unprotect(data):
 
 
 class TokenStore:
-	"""Load, save and delete the token. Thread safe."""
+	"""Load, save and delete the token using the native platform credential store."""
 
 	def __init__(self, directory, protect=dpapi_protect, unprotect=dpapi_unprotect):
 		self.directory = directory
@@ -561,31 +562,51 @@ class TokenStore:
 		self.legacy_path = os.path.join(directory, "gh_token.txt")
 		self._protect = protect
 		self._unprotect = unprotect
+		self._linux = sys.platform.startswith("linux")
+		self._linux_backend = None
 		self._cache = None
 		self._lock = threading.RLock()
 		self._warned = False
+
+	def _get_linux_backend(self):
+		if self._linux_backend is None:
+			from .linux_secret import LinuxSecretStore
+			self._linux_backend = LinuxSecretStore()
+		return self._linux_backend
 
 	def load(self):
 		"""Return the saved token, or an empty string."""
 		with self._lock:
 			if self._cache is not None:
 				return self._cache
-			token = ""
 			try:
-				if os.path.exists(self.path):
-					with open(self.path, "r", encoding="ascii") as f:
-						raw = base64.b64decode(f.read().strip())
-					token = self._unprotect(raw).decode("utf-8").strip()
-				elif os.path.exists(self.legacy_path):
-					with open(self.legacy_path, "r", encoding="utf-8") as f:
-						token = f.read().strip()
-					if token and self.save(token):
-						self._remove(self.legacy_path)
+				if self._linux:
+					backend = self._get_linux_backend()
+					token = backend.load()
+					if os.path.exists(self.legacy_path):
+						with open(self.legacy_path, "r", encoding="utf-8") as file:
+							legacy_token = file.read().strip()
+						if legacy_token and not token and backend.save(legacy_token):
+							self._remove(self.legacy_path)
+							token = legacy_token
+						elif legacy_token and legacy_token == token:
+							self._remove(self.legacy_path)
+				else:
+					token = ""
+					if os.path.exists(self.path):
+						with open(self.path, "r", encoding="ascii") as file:
+							raw = base64.b64decode(file.read().strip())
+						token = self._unprotect(raw).decode("utf-8").strip()
+					elif os.path.exists(self.legacy_path):
+						with open(self.legacy_path, "r", encoding="utf-8") as file:
+							token = file.read().strip()
+						if token and self.save(token):
+							self._remove(self.legacy_path)
 			except Exception:
 				if not self._warned:
 					self._warned = True
 					log.error("GitHub for NVDA: could not read the stored token", exc_info=True)
-				return ""  # do not cache failures: a later attempt may succeed
+				return ""
 			self._cache = token
 			return token
 
@@ -595,12 +616,18 @@ class TokenStore:
 			return False
 		with self._lock:
 			try:
-				os.makedirs(self.directory, exist_ok=True)
-				encrypted = self._protect(token.encode("utf-8"))
-				temporary = self.path + ".tmp"
-				with open(temporary, "w", encoding="ascii") as f:
-					f.write(base64.b64encode(encrypted).decode("ascii"))
-				os.replace(temporary, self.path)
+				if self._linux:
+					if not self._get_linux_backend().save(token):
+						return False
+					# Remove the old plaintext token only after Secret Service confirms storage.
+					self._remove(self.legacy_path)
+				else:
+					os.makedirs(self.directory, exist_ok=True)
+					encrypted = self._protect(token.encode("utf-8"))
+					temporary = self.path + ".tmp"
+					with open(temporary, "w", encoding="ascii") as file:
+						file.write(base64.b64encode(encrypted).decode("ascii"))
+					os.replace(temporary, self.path)
 				self._cache = token
 				self._warned = False
 				return True
@@ -610,10 +637,22 @@ class TokenStore:
 
 	def delete(self):
 		with self._lock:
+			if self._linux:
+				try:
+					# Do not delete gh_token.dat: it may contain a Windows DPAPI
+					# credential which Linux cannot decrypt or safely migrate.
+					removed = self._get_linux_backend().delete()
+					if removed:
+						removed = self._remove(self.legacy_path)
+					self._cache = "" if removed else None
+					return removed
+				except Exception:
+					log.error("GitHub for NVDA: could not delete the token from Secret Service", exc_info=True)
+					self._cache = None
+					return False
 			removed_main = self._remove(self.path)
 			removed_legacy = self._remove(self.legacy_path)
 			ok = removed_main and removed_legacy
-			# If a file could not be removed, read it again next time instead of pretending it is gone.
 			self._cache = "" if ok else None
 			return ok
 
