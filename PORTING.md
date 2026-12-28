@@ -81,3 +81,5 @@ Linda's add-on loader treats a manifest without a `platforms` entry as Windows-o
 
 - The bundled User Guide menu entry now opens the local HTML file through Python's registered desktop browser instead of calling the Windows-only `os.startfile`. Failure is logged and announced.
 - The token store is still Windows-DPAPI-backed. This is the next critical integration task; do not enter a GitHub token until the Linux Secret Service backend is implemented and verified.
+
+The first Linux URL-opening change is included in the next opt-in CI validation run.
