@@ -54,7 +54,7 @@ class LinuxSecretStore:
 		loop = self._GLib.MainLoop.new(None, False)
 		result = {}
 
-		def completed(_source, async_result):
+		def completed(_source, async_result, _user_data=None):
 			try:
 				result["value"] = finish(async_result)
 			except Exception as error:
