@@ -2100,38 +2100,19 @@ def current_version():
 
 def whats_new_text():
 	return _(
-		"""What's New in Version 20261226
+		"""What's New in Version 20261229
 
-New features
+Linux/Linda test build
 
-- Activity notifications: you can now be informed of new stars, release downloads, issues, comments, pull requests, forks and followers. You may choose which of these you receive in the add-on settings.
+- The add-on now opens external links through Linda's desktop browser launcher, with a Python browser fallback.
+- Startup diagnostics now record each initialization stage in the Linda log, making plugin-load failures easier to locate.
+- The package version now changes with each test release so installed builds can be identified reliably.
 
-- Developer notifications: announcements from the developer are now delivered to you, and may include link buttons and text styling.
+This is an experimental Linux port. The features inherited from GitHub for NVDA have not all been validated on Linda yet.
 
-- Feedback: you may send feedback to the developer from the main menu. The text is encrypted, and the developer can reply to you privately.
-
-- Merge conflicts: conflicts in a pull request can now be resolved within the add-on.
-
-- Commit history: a recent commit can be deleted, and the history of a branch can be cleared. Write access is required.
-
-- Detailed log: a log of the add-on's activity is now recorded in the NVDA log to assist in reporting problems. You may turn it off in the add-on settings.
-
-Improvements
-
-- Watched Repositories now allows you to open a repository, its issues and its pull requests.
-
-- Uploads and downloads now provide a beep for every percent and a spoken report every ten percent.
-
-- All notifications now use your chosen notification sound.
-
-- Download Counts offers additional sort orders and a clearer details page.
-
-- The repository menu items are now named Rename Repository and Delete Repository.
-
-Thank you for using githubForNVDA.
-Questions and bug reports:
-Mahadeesh18@gmail.com or https://github.com/Mahadeesh18"""
+Please report startup errors with the relevant Linda log excerpt. Remove personal access tokens and other secrets before sharing logs."""
 	)
+
 
 
 class WhatsNewDialog(AccessibleDialog):
