@@ -2100,13 +2100,14 @@ def current_version():
 
 def whats_new_text():
 	return _(
-		"""What's New in Version 20261229
+		"""What's New in Version 20261229.1
 
 Linux/Linda test build
 
 - The add-on now opens external links through Linda's desktop browser launcher, with a Python browser fallback.
 - Startup diagnostics now record each initialization stage in the Linda log, making plugin-load failures easier to locate.
-- The package version now changes with each test release so installed builds can be identified reliably.
+- Linux token storage now finds the system secret-tool even when Linda's Nix environment does not include it in PATH.
+- Test packages are named with the add-on version and are downloaded directly without an extra ZIP wrapper.
 
 This is an experimental Linux port. The features inherited from GitHub for NVDA have not all been validated on Linda yet.
 
