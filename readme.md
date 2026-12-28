@@ -1,13 +1,18 @@
-# githubForNVDA
+# GitHub for Linda
 
-githubForNVDA is an accessible add-on for screen reader users who rely on NVDA. It brings GitHub into standard Windows controls, so you do not need the web interface for your everyday work.
+This repository is a **work in progress port** of [githubForNVDA](https://github.com/Mahadeesh18/githubForNVDA) for the Linda environment.
+
+<strong>It is not currently a working Linda add-on.</strong> The code is still the upstream NVDA implementation and depends on NVDA modules, wxPython, and Windows DPAPI for token encryption. Do not install or use it as a Linda add-on yet.
+
+The goal is to preserve the upstream GitHub functionality while replacing its platform integration with Linda/Linux-native APIs and ensuring full keyboard and screen-reader accessibility.
+
+See [PORTING.md](PORTING.md) for the initial technical audit, known blockers, and implementation plan.
 
 ## Compatibility
 
-- Minimum NVDA version: 2026.1
-- Last tested NVDA version: 2026.3.3
-- 64-bit NVDA is supported.
-- License: GPL v2.
+- Linda compatibility: **not implemented or tested yet**.
+- Upstream compatibility: NVDA 2026.1–2026.3.3 (inherited from the source project; not a Linda compatibility claim).
+- License: GPL-2.0.
 
 ## Table of Contents
 
