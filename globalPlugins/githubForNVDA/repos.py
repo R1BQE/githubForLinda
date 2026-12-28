@@ -1,4 +1,4 @@
-# GitHub for NVDA
+# GitHub for Linda
 # Copyright (C) 2025-2026 Mahadeesh and contributors
 # This file is covered by the GNU General Public License, version 2.
 # See the file LICENSE for more details.
@@ -304,7 +304,7 @@ def get_bookmarks():
 	except FileNotFoundError:
 		return []
 	except Exception:
-		log.debugWarning("GitHub for NVDA: could not read bookmarks", exc_info=True)
+		log.debugWarning("GitHub for Linda: could not read bookmarks", exc_info=True)
 		return []
 
 
@@ -316,7 +316,7 @@ def _save_bookmarks(items):
 		os.replace(temporary, _bookmarks_path())
 		return True
 	except OSError as e:
-		log.error("GitHub for NVDA: could not save bookmarks", exc_info=True)
+		log.error("GitHub for Linda: could not save bookmarks", exc_info=True)
 		ui.message(_("Could not save bookmarks: {reason}").format(reason=e.strerror or e))
 		return False
 
@@ -1448,7 +1448,7 @@ class ItemActions:
 			ui.message(_("Skipping files over 50 MB: {names}").format(names=", ".join(skipped)))
 		if not files:
 			return
-		message = ask_commit_message(d, _("Upload files via GitHub for NVDA"))
+		message = ask_commit_message(d, _("Upload files via GitHub for Linda"))
 		if message is None:
 			return
 		self._commit_local_files(
@@ -1487,7 +1487,7 @@ class ItemActions:
 		if not confirm(d, text, _("Upload Folder")):
 			ui.message(_("Cancelled. Nothing was uploaded."))
 			return
-		default = _("Upload folder {name} via GitHub for NVDA").format(name=name)
+		default = _("Upload folder {name} via GitHub for Linda").format(name=name)
 		message = ask_commit_message(d, default)
 		if message is None:
 			return
@@ -1984,7 +1984,7 @@ class RepoActions:
 
 	# --- menus -------------------------------------------------------------
 	def menu_entries(self):
-		"""The repository menu, in the order GitHub for NVDA documents it."""
+		"""The repository menu, in the order GitHub for Linda documents it."""
 		entries = [
 			(_("&Open Repository"), self.open),
 			(_("Re&name Repository"), self.rename),
@@ -2452,7 +2452,7 @@ class RepoBrowserDialog(AccessibleDialog):
 			[
 				(_("File &name with extension (for example notes.txt, index.html, script.py, data.json or README.md):"), "name", False, "", True),
 				(_("File &content:"), "content", True, ""),
-				(_("Commit &message:"), "message", False, _("Create file via GitHub for NVDA")),
+				(_("Commit &message:"), "message", False, _("Create file via GitHub for Linda")),
 			],
 			ok_label=_("&Create File"),
 		)
@@ -2491,7 +2491,7 @@ class RepoBrowserDialog(AccessibleDialog):
 			self, _("Create New Folder in {name}").format(name=self.repo.get("name")),
 			[
 				(_("Folder &name (for example docs, or docs/images for a nested folder):"), "name", False, "", True),
-				(_("Commit &message:"), "message", False, _("Create folder via GitHub for NVDA")),
+				(_("Commit &message:"), "message", False, _("Create folder via GitHub for Linda")),
 			],
 			ok_label=_("Create &Folder"),
 		)
