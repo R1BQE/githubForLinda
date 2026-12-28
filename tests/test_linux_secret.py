@@ -36,7 +36,7 @@ class FakeSecret:
 		self.value = None
 
 	def password_lookup(self, schema, attributes, cancellable, callback):
-		callback(None, self.value)
+		callback(None, self.value, None)
 
 	def password_lookup_finish(self, result):
 		return result
@@ -46,7 +46,7 @@ class FakeSecret:
 
 	def password_store(self, schema, attributes, collection, label, password, cancellable, callback):
 		self.value = password
-		callback(None, True)
+		callback(None, True, None)
 
 	def password_store_finish(self, result):
 		return result
