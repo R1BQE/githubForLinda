@@ -79,7 +79,7 @@ class LinuxSecretStoreTests(unittest.TestCase):
 		gi.repository = repository
 		self.modules = patch.dict(sys.modules, {"gi": gi, "gi.repository": repository})
 		self.modules.start()
-		module_path = Path(__file__).resolve().parents[1] / "globalPlugins" / "githubForNVDA" / "linux_secret.py"
+		module_path = Path(__file__).resolve().parents[1] / "globalPlugins" / "githubForLinda" / "linux_secret.py"
 		spec = importlib.util.spec_from_file_location("github_for_linda_linux_secret_test", module_path)
 		module = importlib.util.module_from_spec(spec)
 		spec.loader.exec_module(module)
