@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,10 +14,9 @@ concurrency:
 
 jobs:
   publish:
-    name: Build and publish pre-release
+    name: Build and publish release
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && (contains(github.event.head_commit.message, 'prerelease') || contains(github.event.head_commit.message, 'release')))
+      github.event_name == 'push' && (contains(github.event.head_commit.message, 'prerelease') || contains(github.event.head_commit.message, 'release'))
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -110,7 +108,7 @@ jobs:
           print(f"Validated {package} ({package.stat().st_size} bytes)")
           PY
 
-      - name: Publish GitHub pre-release
+      - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.addon.outputs.tag }}
