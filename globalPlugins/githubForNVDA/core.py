@@ -1,4 +1,4 @@
-# GitHub for NVDA
+# GitHub for Linda
 # Copyright (C) 2025-2026 Mahadeesh and contributors
 # This file is covered by the GNU General Public License, version 2.
 # See the file LICENSE for more details.
@@ -277,7 +277,7 @@ def error_text(code, data=None, headers=None):
 			return _("The proxy server blocked or did not answer the connection to GitHub. Check your proxy settings.")
 		return _("Could not reach GitHub. Check your internet connection and try again.")
 	if code == 401:
-		return _("GitHub rejected your token. Set a new token in NVDA Settings under GitHub for NVDA.")
+		return _("GitHub rejected your token. Set a new token in NVDA Settings under GitHub for Linda.")
 	if code in (403, 429):
 		retry_after = str(headers.get("Retry-After", "")).strip()
 		exhausted = (
@@ -302,7 +302,7 @@ def error_text(code, data=None, headers=None):
 		hint = _("Not found, or your token cannot access it.")
 		try:
 			if not has_token():
-				hint = _("Not found. If it is private, set your token in NVDA Settings under GitHub for NVDA first.")
+				hint = _("Not found. If it is private, set your token in NVDA Settings under GitHub for Linda first.")
 		except Exception:
 			pass
 		return (hint + " " + detail).strip()
@@ -605,7 +605,7 @@ class TokenStore:
 			except Exception:
 				if not self._warned:
 					self._warned = True
-					log.error("GitHub for NVDA: could not read the stored token", exc_info=True)
+					log.error("GitHub for Linda: could not read the stored token", exc_info=True)
 				return ""
 			self._cache = token
 			return token
@@ -632,7 +632,7 @@ class TokenStore:
 				self._warned = False
 				return True
 			except Exception:
-				log.error("GitHub for NVDA: could not save the token", exc_info=True)
+				log.error("GitHub for Linda: could not save the token", exc_info=True)
 				return False
 
 	def delete(self):
@@ -647,7 +647,7 @@ class TokenStore:
 					self._cache = "" if removed else None
 					return removed
 				except Exception:
-					log.error("GitHub for NVDA: could not delete the token from Secret Service", exc_info=True)
+					log.error("GitHub for Linda: could not delete the token from Secret Service", exc_info=True)
 					self._cache = None
 					return False
 			removed_main = self._remove(self.path)
@@ -663,12 +663,12 @@ class TokenStore:
 				os.remove(path)
 			return True
 		except OSError:
-			log.error("GitHub for NVDA: could not remove %s", path, exc_info=True)
+			log.error("GitHub for Linda: could not remove %s", path, exc_info=True)
 			return False
 
 
 # ----------------------------------------------------------------------
-# prefs.py: Add-on settings, stored in the NVDA configuration (Settings > GitHub for NVDA).
+# prefs.py: Add-on settings, stored in the NVDA configuration (Settings > GitHub for Linda).
 # ----------------------------------------------------------------------
 
 SECTION = "githubForNVDA"
@@ -745,7 +745,7 @@ def set_pref(key, value):
 	try:
 		config.conf[SECTION][key] = value
 	except Exception:
-		log.error("GitHub for NVDA: could not save setting %s", key, exc_info=True)
+		log.error("GitHub for Linda: could not save setting %s", key, exc_info=True)
 
 
 def notification_seconds():
@@ -810,7 +810,7 @@ def config_dir():
 	try:
 		os.makedirs(path, exist_ok=True)
 	except OSError:
-		log.error("GitHub for NVDA: cannot create %s", path, exc_info=True)
+		log.error("GitHub for Linda: cannot create %s", path, exc_info=True)
 	return path
 
 
@@ -965,9 +965,9 @@ def trace(message):
 	Tokens, request contents and query strings are never written."""
 	try:
 		if get_pref("detailedLogOn"):
-			log.info("GitHub for NVDA: " + message)
+			log.info("GitHub for Linda: " + message)
 	except Exception:
-		log.debugWarning("GitHub for NVDA: could not write to the log", exc_info=True)
+		log.debugWarning("GitHub for Linda: could not write to the log", exc_info=True)
 
 
 def gh(method, url, *args, **kwargs):
@@ -1030,7 +1030,7 @@ def _gh(
 			return Result(0, str(e), {})
 		except Exception as e:
 			# For example a token with a character that cannot be sent. This is not a network problem.
-			log.error("GitHub for NVDA: the request could not be sent", exc_info=True)
+			log.error("GitHub for Linda: the request could not be sent", exc_info=True)
 			return Result(-9, f"{type(e).__name__}: {e}", {})
 		if response.status_code in _RETRY_STATUS and attempt < attempts:
 			response.close()
@@ -1162,7 +1162,7 @@ def current_login():
 		_identity["login"] = res.data.get("login", "") or ""
 		_identity["problem"] = ""
 	else:
-		_identity["problem"] = res.message if has_token() else _("No token is set. Set your GitHub token in NVDA Settings under GitHub for NVDA.")
+		_identity["problem"] = res.message if has_token() else _("No token is set. Set your GitHub token in NVDA Settings under GitHub for Linda.")
 	return _identity["login"]
 
 
@@ -1207,7 +1207,7 @@ def say(message):
 	try:
 		queueHandler.queueFunction(queueHandler.eventQueue, ui.message, message)
 	except Exception:
-		log.debugWarning("GitHub for NVDA: say() failed", exc_info=True)
+		log.debugWarning("GitHub for Linda: say() failed", exc_info=True)
 
 
 def report_problem(error):
@@ -1215,7 +1215,7 @@ def report_problem(error):
 	an action never just does nothing. A window that was closed meanwhile is harmless and stays quiet."""
 	if isinstance(error, RuntimeError) and "deleted" in str(error).lower():
 		return
-	log.error("GitHub for NVDA: an action failed", exc_info=(type(error), error, error.__traceback__))
+	log.error("GitHub for Linda: an action failed", exc_info=(type(error), error, error.__traceback__))
 	say(Result(-9, f"{type(error).__name__}: {error}", {}).message)
 
 
@@ -1253,7 +1253,7 @@ def run_parallel(jobs, limit=5):
 		try:
 			results[index] = jobs[index]()
 		except Exception as e:
-			log.error("GitHub for NVDA: a parallel request failed", exc_info=True)
+			log.error("GitHub for Linda: a parallel request failed", exc_info=True)
 			results[index] = Result(-9, f"{type(e).__name__}: {e}", {})
 
 	if len(jobs) == 1:
@@ -1271,7 +1271,7 @@ def run_async(func, callback=None):
 		try:
 			result = func()
 		except Exception as e:
-			log.error("GitHub for NVDA: background task failed", exc_info=True)
+			log.error("GitHub for Linda: background task failed", exc_info=True)
 			result = Result(-9, f"{type(e).__name__}: {e}", {})
 		if callback:
 			wx.CallAfter(_deliver, callback, result)
@@ -1279,7 +1279,7 @@ def run_async(func, callback=None):
 	try:
 		_pool().submit(worker)
 	except RuntimeError:
-		log.debugWarning("GitHub for NVDA: worker pool is shut down")
+		log.debugWarning("GitHub for Linda: worker pool is shut down")
 
 
 def ask_yes_no(parent, message, title=None):
@@ -1293,7 +1293,7 @@ def ask_yes_no(parent, message, title=None):
 				message, title or _("Confirm"), wx.YES_NO | wx.ICON_QUESTION, parent
 			) == wx.YES
 		except Exception:
-			log.debugWarning("GitHub for NVDA: question could not be shown", exc_info=True)
+			log.debugWarning("GitHub for Linda: question could not be shown", exc_info=True)
 		finally:
 			finished.set()
 
@@ -1310,7 +1310,7 @@ def open_url(url):
 		try:
 			opened = webbrowser.open(url)
 		except Exception as e:
-			log.error("GitHub for NVDA: could not open the browser", exc_info=True)
+			log.error("GitHub for Linda: could not open the browser", exc_info=True)
 			say(_("Could not open your browser: {error}").format(error=e))
 			return
 		if opened is False:
@@ -1373,7 +1373,7 @@ def get_clipboard_text():
 		if isinstance(text, str):
 			return text
 	except Exception:
-		log.debugWarning("GitHub for NVDA: NVDA clipboard read failed", exc_info=True)
+		log.debugWarning("GitHub for Linda: NVDA clipboard read failed", exc_info=True)
 	text = ""
 	try:
 		if wx.TheClipboard.Open():
@@ -1384,7 +1384,7 @@ def get_clipboard_text():
 			finally:
 				wx.TheClipboard.Close()
 	except Exception:
-		log.debugWarning("GitHub for NVDA: clipboard read failed", exc_info=True)
+		log.debugWarning("GitHub for Linda: clipboard read failed", exc_info=True)
 	return text
 
 
@@ -1396,7 +1396,7 @@ def confirm(parent, message, title=None, warning=False, default_no=False):
 
 
 def inform(parent, message, title=None):
-	wx.MessageBox(message, title or _("GitHub for NVDA"), wx.OK | wx.ICON_INFORMATION, parent)
+	wx.MessageBox(message, title or _("GitHub for Linda"), wx.OK | wx.ICON_INFORMATION, parent)
 
 
 def ask_choice(parent, title, message, options, selection=0):
@@ -1778,7 +1778,7 @@ class ProgressVoice:
 
 	def _run(self):
 		# Written to the NVDA log, so that a problem with the sounds can be traced.
-		log.info("GitHub for NVDA: progress sounds started, beep setting %s" % bool(get_pref("uploadProgressBeep")))
+		log.info("GitHub for Linda: progress sounds started, beep setting %s" % bool(get_pref("uploadProgressBeep")))
 		while not self.stopped.wait(self.STEP):
 			if self.shown >= self.target:
 				if self.closing.is_set():
@@ -1793,8 +1793,8 @@ class ProgressVoice:
 				if self.on_percent:
 					self.on_percent(self.shown)
 			except Exception:
-				log.debugWarning("GitHub for NVDA: progress report failed", exc_info=True)
-		log.info("GitHub for NVDA: progress sounds ended at %d percent" % self.shown)
+				log.debugWarning("GitHub for Linda: progress report failed", exc_info=True)
+		log.info("GitHub for Linda: progress sounds ended at %d percent" % self.shown)
 		if self.on_end:
 			self.on_end()
 
@@ -2121,7 +2121,7 @@ class PagedListDialog(AccessibleDialog):
 			try:
 				self.on_select(self, item)
 			except Exception:
-				log.error("GitHub for NVDA: selection handler failed", exc_info=True)
+				log.error("GitHub for Linda: selection handler failed", exc_info=True)
 
 	def _on_context_menu(self, event):
 		entries = [(self._action_text(a, self.selected()), lambda a=a: self.run_action(a)) for a in self.actions]
@@ -2191,7 +2191,7 @@ class PagedListDialog(AccessibleDialog):
 				try:
 					self.listbox.SetFocus()
 				except Exception:
-					log.debugWarning("GitHub for NVDA: could not focus the list", exc_info=True)
+					log.debugWarning("GitHub for Linda: could not focus the list", exc_info=True)
 				return
 			self.items = res.data if isinstance(res.data, list) else []
 			self.items = self._without_forgotten(self.items)
@@ -2250,7 +2250,7 @@ def current_version():
 	try:
 		return str(addonHandler.getCodeAddon().version)
 	except Exception:
-		log.debugWarning("GitHub for NVDA: could not read the add-on version", exc_info=True)
+		log.debugWarning("GitHub for Linda: could not read the add-on version", exc_info=True)
 		return "unknown"
 
 
@@ -2294,7 +2294,7 @@ class WhatsNewDialog(AccessibleDialog):
 	"""Read-only text. Tab goes to the "Don't show again" check box, Copy What's New, then OK."""
 
 	def __init__(self, parent):
-		super().__init__(parent, _("What's New in GitHub for NVDA"), (760, 600))
+		super().__init__(parent, _("What's New in GitHub for Linda"), (760, 600))
 		sizer = wx.BoxSizer(wx.VERTICAL)
 		sizer.Add(wx.StaticText(self, label=_("&What's new:")), 0, wx.ALL, 5)
 		self.text = wx.TextCtrl(
