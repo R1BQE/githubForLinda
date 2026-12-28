@@ -46,14 +46,17 @@ jobs:
       - name: Validate manifest
         run: |
           python - <<'PY'
-          import configparser
           from pathlib import Path
 
-          manifest = configparser.ConfigParser()
-          if not manifest.read("manifest.ini", encoding="utf-8"):
-              raise SystemExit("manifest.ini is missing or unreadable")
+          values = {}
+          for line in Path("manifest.ini").read_text(encoding="utf-8").splitlines():
+              line = line.strip()
+              if not line or line.startswith(("#", ";")) or "=" not in line:
+                  continue
+              key, _, value = line.partition("=")
+              values[key.strip()] = value.strip().strip('"')
           required = ("name", "version", "minimumNVDAVersion", "lastTestedNVDAVersion")
-          missing = [key for key in required if not manifest.defaults().get(key)]
+          missing = [key for key in required if not values.get(key)]
           if missing:
               raise SystemExit("Missing manifest fields: " + ", ".join(missing))
           print("Manifest fields look valid.")
