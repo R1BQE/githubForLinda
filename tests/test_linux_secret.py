@@ -93,6 +93,7 @@ class LinuxSecretStoreTests(unittest.TestCase):
 		self.assertEqual(self.store.load(), "")
 
 	def test_store_and_lookup(self):
+		self.assertEqual(self.store._schema[0], "org.freedesktop.Secret.Generic")
 		self.assertTrue(self.store.save("ghp_example_token"))
 		self.assertEqual(self.store.load(), "ghp_example_token")
 
