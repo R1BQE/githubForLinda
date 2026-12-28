@@ -1,4 +1,4 @@
-# GitHub for NVDA
+# GitHub for Linda
 # Copyright (C) 2025-2026 Mahadeesh and contributors
 # This file is covered by the GNU General Public License, version 2.
 # See the file LICENSE for more details.
@@ -467,7 +467,7 @@ def _read_page(login, params):
 			time.sleep(2.0)  # GitHub's website throttles for a moment: wait once and ask again
 			continue
 		break
-	log.debug("GitHub for NVDA: profile page %s %s answered %s", login, params or "", res.code)
+	log.debug("GitHub for Linda: profile page %s %s answered %s", login, params or "", res.code)
 	if res.code in (403, 429):
 		return None, _("GitHub is limiting requests to its website right now. Try again in a minute."), False
 	if res.code == 404:
