@@ -270,7 +270,7 @@ def summarize(items, details):
 	return _("{count} new GitHub notifications").format(count=count)
 
 
-SOUNDS_DIR = os.path.join(os.path.dirname(__file__), "sounds")
+SOUNDS_DIR = os.path.join(os.path.dirname(__file__), os.pardir, "githubForNVDA", "sounds")
 NOTIFICATION_SOUND = os.path.join(SOUNDS_DIR, "newNotification.wav")
 
 # The sounds that can be chosen in Settings: (saved name, file inside the sounds folder or None).
