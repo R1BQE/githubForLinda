@@ -95,9 +95,12 @@ Runtime requirements on Debian-family desktops:
 - either `gir1.2-secret-1` (libsecret GObject Introspection bindings) or `libsecret-tools` (the `secret-tool` command);
 - `libsecret-1-0` and a running Secret Service provider, such as GNOME Keyring or KWallet's Secret Service compatibility.
 
-The backend uses the Secret Service's default collection. It prefers libsecret GI bindings; if Linda's GI_TYPELIB_PATH does not expose the Secret typelib, it can use `secret-tool` without passing the token in process arguments. GUI-thread GI operations use libsecret asynchronous calls inside a GLib main loop so an unlock prompt can be handled; worker-thread GI operations use the synchronous API. CLI operations have a 30-second timeout. If neither interface or the service is available, token operations fail closed and log the reason. No plaintext fallback is created.
+The backend uses the standard `org.freedesktop.Secret.Generic` schema and Secret Service's default collection, so credentials written through libsecret and `secret-tool` are interoperable. It prefers libsecret GI bindings; if Linda's GI_TYPELIB_PATH does not expose the Secret typelib, it can use `secret-tool` without passing the token in process arguments. GUI-thread GI operations use libsecret asynchronous calls inside a GLib main loop so an unlock prompt can be handled; worker-thread GI operations use the synchronous API. CLI operations have a 30-second timeout. If neither interface or the service is available, token operations fail closed and log the reason. No plaintext fallback is created.
 
 The old `gh_token.txt` legacy token is migrated only after Secret Service confirms a successful store, then the plaintext file is removed. The Windows DPAPI file `gh_token.dat` is deliberately left untouched on Linux because it cannot be decrypted there.
 
 Unit tests for the backend live in `tests/test_linux_secret.py`; the opt-in CI check runs them without requiring a real desktop keyring.
 
+
+
+The Linux credential CI check now runs four mocked unit tests and also installs the real Ubuntu libsecret bindings/tools to verify that the backend can initialize against the system runtime. This validates the Python/GI interface, not a live user keyring or Linda's exact Nix runtime.
