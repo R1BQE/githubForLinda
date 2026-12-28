@@ -1,4 +1,4 @@
-# GitHub for NVDA
+# GitHub for Linda
 # Copyright (C) 2025-2026 Mahadeesh and contributors
 # This file is covered by the GNU General Public License, version 2.
 
@@ -117,7 +117,7 @@ def load():
 	except FileNotFoundError:
 		return {}
 	except (OSError, ValueError):
-		log.error("GitHub for NVDA: could not read the download list", exc_info=True)
+		log.error("GitHub for Linda: could not read the download list", exc_info=True)
 		return {}
 
 
@@ -207,7 +207,7 @@ class Watcher:
 				if seconds and load():
 					check_all()
 			except Exception:
-				log.error("GitHub for NVDA: download check failed", exc_info=True)
+				log.error("GitHub for Linda: download check failed", exc_info=True)
 				seconds = 3600
 			self.wake.wait(seconds or None)
 
