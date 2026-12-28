@@ -70,13 +70,13 @@ def _install(result):
 		return
 	try:
 		bundle = addonHandler.AddonBundle(path)
-		if bundle.manifest["name"] != "githubForNVDA":
+		if bundle.manifest["name"] != "githubForLinda":
 			raise ValueError("The downloaded file is a different add-on")
 		from addonHandler import addonVersionCheck
 		if not addonVersionCheck.isAddonCompatible(bundle):
 			say(_("This update is not compatible with your version of NVDA."))
 			return
-		old = [a for a in addonHandler.getAvailableAddons() if a.name == "githubForNVDA" and not a.isPendingInstall]
+		old = [a for a in addonHandler.getAvailableAddons() if a.name == "githubForLinda" and not a.isPendingInstall]
 		addonHandler.installAddonBundle(bundle)
 		for addon in old:
 			if not addon.isPendingRemove:
