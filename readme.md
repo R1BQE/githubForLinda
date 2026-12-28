@@ -30,6 +30,8 @@ See [PORTING.md](PORTING.md) for the initial technical audit, known blockers, an
 
 ## Installation
 
+For a keyboard- and screen-reader-first test procedure, see [LINDA_TESTING.md](LINDA_TESTING.md).
+
 A test `.nvda-addon` bundle is produced by GitHub Actions. Open the latest successful run of **Port checks and Linda test package**, download the artifact named `githubForLinda-linux-test-...`, extract the `.nvda-addon` file, then install it through Linda's add-on manager. Restart Linda when prompted. This is a test build, not a stable release. Before testing, make sure a Secret Service provider is running; on Debian, `libsecret-tools` provides the `secret-tool` fallback if Linda cannot load the libsecret GI bindings. If startup fails, disable/remove the add-on from the add-on manager or restore Linda's previous state.
 
 ## Getting Started
