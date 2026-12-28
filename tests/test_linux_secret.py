@@ -2,6 +2,7 @@ import importlib.util
 from pathlib import Path
 import sys
 import types
+from unittest.mock import patch
 import unittest
 from unittest.mock import patch
 
@@ -82,6 +83,7 @@ class LinuxSecretStoreTests(unittest.TestCase):
 		spec = importlib.util.spec_from_file_location("github_for_linda_linux_secret_test", module_path)
 		module = importlib.util.module_from_spec(spec)
 		spec.loader.exec_module(module)
+		self.module = module
 		self.store = module.LinuxSecretStore()
 
 	def tearDown(self):
@@ -98,6 +100,28 @@ class LinuxSecretStoreTests(unittest.TestCase):
 		self.store.save("ghp_example_token")
 		self.assertTrue(self.store.delete())
 		self.assertEqual(self.store.load(), "")
+
+
+	def test_cli_fallback_passes_token_over_stdin(self):
+		def no_secret_typelib(*_args):
+			raise ValueError("Secret typelib is unavailable")
+
+		self.modules.stop()
+		gi = types.ModuleType("gi")
+		gi.require_version = no_secret_typelib
+		repository = types.ModuleType("gi.repository")
+		gi.repository = repository
+		self.modules = patch.dict(sys.modules, {"gi": gi, "gi.repository": repository})
+		self.modules.start()
+
+		with patch.object(self.module.shutil, "which", return_value="/usr/bin/secret-tool"), patch.object(
+			self.module.subprocess, "run", return_value=types.SimpleNamespace(returncode=0, stdout="", stderr="")
+		) as run:
+			store = self.module.LinuxSecretStore()
+			self.assertTrue(store.save("ghp_private_token"))
+			args, kwargs = run.call_args
+			self.assertNotIn("ghp_private_token", args[0])
+			self.assertEqual(kwargs["input"], "ghp_private_token")
 
 
 if __name__ == "__main__":
