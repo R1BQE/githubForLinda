@@ -1,4 +1,5 @@
-import importlib
+import importlib.util
+from pathlib import Path
 import sys
 import types
 import unittest
@@ -77,8 +78,11 @@ class LinuxSecretStoreTests(unittest.TestCase):
 		gi.repository = repository
 		self.modules = patch.dict(sys.modules, {"gi": gi, "gi.repository": repository})
 		self.modules.start()
-		from globalPlugins.githubForNVDA.linux_secret import LinuxSecretStore
-		self.store = LinuxSecretStore()
+		module_path = Path(__file__).resolve().parents[1] / "globalPlugins" / "githubForNVDA" / "linux_secret.py"
+		spec = importlib.util.spec_from_file_location("github_for_linda_linux_secret_test", module_path)
+		module = importlib.util.module_from_spec(spec)
+		spec.loader.exec_module(module)
+		self.store = module.LinuxSecretStore()
 
 	def tearDown(self):
 		self.modules.stop()
