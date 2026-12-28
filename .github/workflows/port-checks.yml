@@ -102,21 +102,26 @@ jobs:
           python-version: '3.13'
       - name: Compile source
         run: python -m compileall -q globalPlugins
+      - name: Read add-on version
+        run: |
+          VERSION="$(python -c "from pathlib import Path; print(next(line.split('=', 1)[1].strip() for line in Path('manifest.ini').read_text(encoding='utf-8').splitlines() if line.strip().startswith('version =')))" )"
+          echo "ADDON_VERSION=$VERSION" >> "$GITHUB_ENV"
       - name: Build add-on bundle
         run: |
           mkdir -p dist
-          zip -r "dist/githubForLinda-${GITHUB_SHA::12}.nvda-addon" \
+          zip -r "dist/githubForLinda-$ADDON_VERSION.nvda-addon" \
             manifest.ini globalPlugins doc
       - name: Validate add-on bundle
         run: |
           python - <<'PY'
+          import os
           from pathlib import Path
           from zipfile import ZipFile
 
-          packages = list(Path("dist").glob("*.nvda-addon"))
-          if len(packages) != 1:
-              raise SystemExit(f"Expected one add-on bundle, found {len(packages)}")
-          package = packages[0]
+          version = os.environ["ADDON_VERSION"]
+          package = Path(f"dist/githubForLinda-{version}.nvda-addon")
+          if not package.is_file():
+              raise SystemExit(f"Add-on bundle was not created: {package}")
           with ZipFile(package) as archive:
               bad = archive.testzip()
               if bad:
@@ -134,12 +139,15 @@ jobs:
               manifest = archive.read("manifest.ini").decode("utf-8")
               if "platforms = linux" not in manifest:
                   raise SystemExit("Bundle manifest does not declare Linux.")
+              if f"version = {version}" not in manifest:
+                  raise SystemExit("Bundle version does not match its filename.")
           print(f"Validated {package} ({package.stat().st_size} bytes)")
           PY
-      - name: Upload installable test package
-        uses: actions/upload-artifact@v4
+      - name: Upload installable test package without ZIP wrapper
+        uses: actions/upload-artifact@v7
         with:
-          name: githubForLinda-linux-test-${{ github.sha }}
-          path: dist/*.nvda-addon
+          name: githubForLinda-${{ env.ADDON_VERSION }}.nvda-addon
+          path: dist/githubForLinda-${{ env.ADDON_VERSION }}.nvda-addon
+          archive: false
           if-no-files-found: error
           retention-days: 14
