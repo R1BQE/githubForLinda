@@ -27,22 +27,29 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	def __init__(self):
 		super().__init__()
+		log.info("GitHub for Linda: startup stage 1 - GlobalPlugin constructor entered")
 		self._open = False
 		self._quiet_until = 0.0
 		self._prefsItem = None
 		register_prefs()
+		log.info("GitHub for Linda: startup stage 2 - preferences registered")
 		from .notify import GitHubSettingsPanel
 		NVDASettingsDialog.categoryClasses.append(GitHubSettingsPanel)
 		self._panel = GitHubSettingsPanel
+		log.info("GitHub for Linda: startup stage 3 - settings panel registered")
 		from .notify import monitor
 		self._monitor = monitor
 		monitor.start()
+		log.info("GitHub for Linda: startup stage 4 - notification monitor started")
 		self._addPreferencesMenuItem()
+		log.info("GitHub for Linda: startup stage 5 - Preferences menu item processed")
 		from .downloads import watcher
 		watcher.wake.clear()
 		watcher.stopping = False
 		watcher.start()
+		log.info("GitHub for Linda: startup stage 6 - download watcher started")
 		self._updateTimer = wx.CallLater(3000, self._startupUpdateCheck)
+		log.info("GitHub for Linda: startup complete")
 
 	def event_valueChange(self, obj, nextHandler):
 		# Our upload window makes its own beeps and speaks every ten percent.
@@ -52,14 +59,19 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		nextHandler()
 
 	def _startupUpdateCheck(self):
+		log.info("GitHub for Linda: delayed startup stage 1 - update check")
 		from .updater import check_on_startup
 		check_on_startup()
+		log.info("GitHub for Linda: delayed startup stage 2 - update check finished")
 		from .announce import find_developer
 		find_developer()
+		log.info("GitHub for Linda: delayed startup stage 3 - developer announcement check finished")
 		from .activity import watcher as activity
 		activity.start()
+		log.info("GitHub for Linda: delayed startup stage 4 - activity watcher started")
 		from .announce import listener
 		listener.start()
+		log.info("GitHub for Linda: delayed startup complete")
 
 	def _addPreferencesMenuItem(self):
 		"""NVDA menu, Preferences, GitHub for Linda: opens the add-on's main menu."""
