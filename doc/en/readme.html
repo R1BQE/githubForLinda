@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub for NVDA: User Guide</title>
+<title>GitHub for Linda: Porting status and user guide</title>
 <style>
 body { font-family: Segoe UI, Arial, sans-serif; line-height: 1.55; max-width: 52em; margin: 0 auto; padding: 1em 1.2em 3em; color: #1b1b1b; background: #fff; }
 h1, h2, h3 { line-height: 1.25; }
@@ -25,11 +25,11 @@ a { color: #0b4fb3; }
 </style>
 </head>
 <body>
-<h1>GitHub for NVDA: User Guide</h1>
-<p>GitHub for NVDA lets you use GitHub with NVDA through ordinary, fully labelled Windows windows. Browse repositories and files, work with issues and pull requests, watch GitHub Actions, read notifications, manage gists and releases, and more, without needing the GitHub website.</p>
-<p>This add-on sets no keyboard shortcut of its own. Give the commands you want a key yourself in NVDA menu, Preferences, Input gestures, <em>GitHub for NVDA</em>. See <a href="#nokey">Commands and their shortcuts</a>.</p>
+<h1>GitHub for Linda: Porting status and user guide</h1>
+<p>GitHub for Linda is a work-in-progress Linux port of the GitHub for NVDA add-on. The GitHub API and most feature code are inherited from upstream, but the Linux port is not yet validated in Linda and is not currently installable. wxGTK dialog accessibility, background task lifecycle, and packaging still need real-world testing.</p>
+<p>This document describes the inherited feature set for development reference. Do not use it as an installation guide yet. Once the Linda port is ready, commands will be configurable through Linda's Input Gestures settings. See <a href="#nokey">Commands and their shortcuts</a>.</p>
 <ul>
-<li>Requires NVDA 2026.1 or later (tested up to 2026.3.3, including 64-bit NVDA)</li>
+<li>Compatibility: not yet runtime-validated on Linda.</li>
 <li>Author: Mahadeesh</li>
 <li>License: GPL v2</li>
 </ul>
@@ -59,7 +59,7 @@ a { color: #0b4fb3; }
 
 <h2 id="start">Getting started</h2>
 <ol>
-<li>Open NVDA menu, Preferences, <em>GitHub for NVDA</em> to open the main menu. If you like, give <strong>Opens the GitHub for NVDA main menu</strong> a key of your choice in NVDA menu, Preferences, Input gestures, <em>GitHub for NVDA</em>.</li>
+<li>Open Linda menu, Preferences, <em>GitHub for Linda</em> to open the main menu. If you like, give <strong>Opens the GitHub for Linda main menu</strong> a key of your choice in Linda menu, Preferences, Input gestures, <em>GitHub for Linda</em>.</li>
 <li>Open <code>github.com/settings/tokens</code> in your browser and sign in.</li>
 <li>On GitHub choose <em>Generate new token (classic)</em> and tick <code>repo</code>, <code>notifications</code>, <code>gist</code> and <code>workflow</code>. Also tick:
 <ul>
@@ -69,11 +69,11 @@ a { color: #0b4fb3; }
 <li><code>write:public_key</code>, <code>write:gpg_key</code>, <code>admin:ssh_signing_key</code> and <code>codespace:secrets</code> only if you want to manage SSH keys, GPG keys, SSH signing keys and Codespaces secrets in GitHub Settings.</li>
 <li><code>read:org</code> if you want your private organization memberships to appear.</li>
 </ul></li>
-<li>Copy the token. Open NVDA menu, Preferences, Settings, <em>GitHub for NVDA</em> and paste it into <strong>Paste your personal access token</strong>. Press <strong>Test personal access token</strong> to check it with GitHub, then press OK to save it.</li>
+<li>Copy the token. Open Linda menu, Preferences, Settings, <em>GitHub for Linda</em> and paste it into <strong>Paste your personal access token</strong>. Press <strong>Test personal access token</strong> to check it with GitHub, then press OK to save it.</li>
 </ol>
-<p>The token field is protected, so the token is never read aloud, unless you tick <strong>Show personal access token</strong>. To remove your token, empty the field and press OK. The token is checked with GitHub and stored encrypted so that only your Windows account can read it. It is only ever sent to <code>api.github.com</code>.</p>
+<p>The token field is protected, so the token is never read aloud, unless you tick <strong>Show personal access token</strong>. To remove your token, empty the field and press OK. The Linux port stores the token through the desktop Secret Service (for example GNOME Keyring) and has no plaintext fallback. It is only ever sent to <code>api.github.com</code>. This path still needs verification against a live Linda session.</p>
 <p>You can explore public repositories without a token, but GitHub then allows far fewer requests.</p>
-<p>You can open this guide again at any time with the <strong>User Guide in Browser</strong> button at the bottom of the main menu, or from the add-on's entry in NVDA's add-on manager.</p>
+<p>You can open this guide again at any time with the <strong>User Guide in Browser</strong> button at the bottom of the main menu, or from the add-on's entry in Linda's add-on manager.</p>
 
 <h2 id="moving">Moving around and keyboard shortcuts</h2>
 <ul>
@@ -100,18 +100,18 @@ a { color: #0b4fb3; }
 </table>
 
 <h2 id="nokey">Commands and their shortcuts</h2>
-<p>None of these commands has a key until you give it one. Users choose their own keys in NVDA menu, Preferences, Input gestures, <em>GitHub for NVDA</em>, so the add-on never clashes with other add-ons or with your own keys:</p>
+<p>None of these commands has a key until you give it one. Users choose their own keys in Linda menu, Preferences, Input gestures, <em>GitHub for Linda</em>, so the add-on never clashes with other add-ons or with your own keys:</p>
 <ul>
-<li>Open the GitHub for NVDA main menu</li>
+<li>Open the GitHub for Linda main menu</li>
 <li>Announce how many unread notifications you have</li>
 <li>Open the What's New page</li>
 </ul>
 
 <h2 id="settings">Settings</h2>
-<p>NVDA menu, Preferences, Settings, <em>GitHub for NVDA</em>:</p>
+<p>Linda menu, Preferences, Settings, <em>GitHub for Linda</em>:</p>
 <ul>
 <li>Paste your personal access token: the token field. It is the first control. Next to it are <strong>Show personal access token</strong>, which shows the token instead of hiding it, and <strong>Test personal access token</strong>, which asks GitHub whether the token works, and <strong>Create new personal access token</strong>, which opens GitHub's token page in your browser with the permissions this add-on needs already ticked. Empty the field and press OK to remove the token.</li>
-<li>Background notification check: off, or every 15 or 30 seconds, every minute, or every 2, 5, 10, 15, 30 or 60 minutes. NVDA plays a sound and speaks when something new arrives. The 15 and 30 second choices are the fastest: they ask GitHub more often than its usual advice of once a minute, but a check that finds nothing new is answered with "not modified" and does not use up your API requests. You can ask it to say what the notifications are about.</li>
+<li>Background notification check: off, or every 15 or 30 seconds, every minute, or every 2, 5, 10, 15, 30 or 60 minutes. Linda plays a sound and speaks when something new arrives. The 15 and 30 second choices are the fastest: they ask GitHub more often than its usual advice of once a minute, but a check that finds nothing new is answered with "not modified" and does not use up your API requests. You can ask it to say what the notifications are about.</li>
 <li>Background announcements filter: announce all new notifications, or only the ones that involve you directly (assigned to you, you were mentioned, review requested, your team was mentioned, you created it, approval requested, security alerts).</li>
 <li>Notification sound: when sounds are on, choose the default sound, an alternative sound, or your own .wav file (type its path or use Choose sound file). Preview the sound plays the choice before you save.</li>
 <li>Mark a notification as read when you open it</li>
@@ -121,7 +121,7 @@ a { color: #0b4fb3; }
 
 <h2 id="menu">The main menu</h2>
 <h3>Personal access token</h3>
-<p>The token is set in NVDA Settings, <em>GitHub for NVDA</em>, not in this menu. Everything except Search Public Repositories, Open Link or Repository, Bookmarked Repositories and GitHub Status needs a token.</p>
+<p>The token is set in Linda Settings, <em>GitHub for Linda</em>, not in this menu. Everything except Search Public Repositories, Open Link or Repository, Bookmarked Repositories and GitHub Status needs a token.</p>
 <h3>GitHub Settings</h3>
 <p>The account settings of github.com, in the order of GitHub's own settings sidebar. See <a href="#ghsettings">GitHub Settings</a>.</p>
 <h3>My Work</h3>
@@ -184,11 +184,11 @@ a { color: #0b4fb3; }
 <li><strong>Blocked Users</strong>: block and unblock people.</li>
 <li><strong>Temporary Interaction Limits</strong>: limit who can interact with your public repositories for 24 hours up to 6 months.</li>
 <li><strong>Watched Repositories</strong> (with Unwatch).</li>
-<li><strong>Codespaces Secrets</strong>: see the names and delete them. Adding a secret needs encryption that NVDA does not have, so that opens GitHub.</li>
+<li><strong>Codespaces Secrets</strong>: see the names and delete them. Adding a secret needs encryption that Linda does not have, so that opens GitHub.</li>
 <li><strong>API Limits</strong>: how many requests you have left.</li>
 <li><strong>More Settings on GitHub.com</strong>: everything GitHub only allows on its website (password, two-factor authentication, sessions, notifications, billing, appearance, developer settings and more). Enter opens the page in your browser.</li>
 </ul>
-<p>If GitHub says permission denied, your token is missing a permission: use <strong>Create new personal access token</strong> in NVDA Settings, <em>GitHub for NVDA</em>, which ticks all of them.</p>
+<p>If GitHub says permission denied, your token is missing a permission: use <strong>Create new personal access token</strong> in Linda Settings, <em>GitHub for Linda</em>, which ticks all of them.</p>
 
 <h2 id="others">Other people's profiles</h2>
 <p>Open them from a search, a follower list, an organization or Open Link or Repository. They show the same lines as your own profile (pinned repositories, organizations, achievements and badges, status and social media links) with the same View buttons, plus their X (Twitter) username and whether they are available for hire when set. An email address appears only when the person made it public, otherwise "not public". Organizations show their description and do not have the View buttons. <strong>Follow</strong> or <strong>Unfollow</strong>, <strong>Repositories</strong>, <strong>Starred Repositories</strong> (the repositories that person has starred; the profile text also shows how many), <strong>Followers</strong>, <strong>Following</strong>, <strong>Copy Link</strong> and <strong>Open in Browser</strong> are also there.</p>
@@ -253,7 +253,7 @@ a { color: #0b4fb3; }
 
 <h2 id="privacy">Privacy and safety</h2>
 <ul>
-<li>Your token is stored encrypted for your Windows account and only sent to <code>api.github.com</code>.</li>
+<li>On Linux, your token is stored through the desktop Secret Service and only sent to <code>api.github.com</code>.</li>
 <li>Searches in Search Public Repositories are not saved anywhere.</li>
 <li>Dangerous actions, such as deleting a repository, ask you to confirm first. Overwriting a file always asks first.</li>
 <li>Bookmarks and settings stay on your computer.</li>
@@ -263,10 +263,10 @@ a { color: #0b4fb3; }
 <ul>
 <li><strong>Permission denied</strong>: the token lacks a permission. Create a new token with the permissions listed in Getting started.</li>
 <li><strong>Organization requires single sign-on</strong>: on GitHub's token page choose <em>Configure SSO</em> next to the token and authorize it.</li>
-<li><strong>NVDA says it cannot read your notifications</strong>: the token has no <code>notifications</code> permission, or GitHub rejected it. Create a new token as described in Getting started.</li>
+<li><strong>Linda says it cannot read your notifications</strong>: the token has no <code>notifications</code> permission, or GitHub rejected it. Create a new token as described in Getting started.</li>
 <li><strong>Rate limit reached</strong>: wait, or set a token. <strong>GitHub Status</strong> shows when the limit resets.</li>
 <li><strong>A profile line says unavailable</strong>: the token may lack a permission, or GitHub did not answer. Open the profile again. Achievements depend on GitHub's public page.</li>
-<li><strong>Updating from an old release</strong>: the add-on is now named <code>githubForNVDA</code>. Remove the old "github For NVDA" add-on once. Your token and bookmarks are kept.</li>
+<li><strong>Updating from an old release</strong>: the add-on is now named <code>githubForLinda</code>. Remove the old "github For Linda" add-on once. Your token and bookmarks are kept.</li>
 </ul>
 
 <p>In Search Public Repositories, buttons for the selected repository let you open it, open it in the browser, view its README, add or remove a bookmark, star or unstar, fork, copy its links and download it. The Applications key offers the same, and the full My Repositories menu when you have write access.</p>
@@ -275,16 +275,16 @@ a { color: #0b4fb3; }
 <p>A notification from the developer can have a title, a message and buttons that open links in your browser.</p>
 <p>The add-on can tell you about stars, release downloads, issues, comments, pull requests, forks and followers. Choose them in the add-on settings. GitHub can take some minutes to report them.</p>
 <p>In a commit history, Delete From History removes one recent commit, and Clear All History replaces the history of the whole branch with one commit. Both rewrite history and need write access.</p>
-<p>Send Feedback to Developer in the main menu sends your text encrypted, so only the developer can read it. GitHub shows that your account sent something. A reply, like a notification from the developer, opens by itself within a few minutes while NVDA is running.</p>
+<p>Send Feedback to Developer in the main menu sends your text encrypted, so only the developer can read it. GitHub shows that your account sent something. A reply, like a notification from the developer, opens by itself within a few minutes while Linda is running.</p>
 <h2 id="downloads">Download Counts and updates</h2>
-<p>Download Counts in the main menu shows how often the release files of repositories you add have been downloaded. Press Enter for details and Delete to remove a repository. The details window has a Copy Details button. The sort order and how often to check in the background are in NVDA Settings, GitHub for NVDA.</p>
-<p>The add-on checks GitHub for a new version when NVDA starts and asks before installing it. In NVDA Settings, GitHub for NVDA, you can turn this check off or press Check for updates.</p>
+<p>Download Counts in the main menu shows how often the release files of repositories you add have been downloaded. Press Enter for details and Delete to remove a repository. The details window has a Copy Details button. The sort order and how often to check in the background are in Linda Settings, GitHub for Linda.</p>
+<p>The update checker now queries the GitHub for Linda fork and rejects bundles that do not declare Linux support. Automatic installation is not a supported workflow until a Linda-compatible package is published and tested.</p>
 <h2 id="contact">Contact to Developer</h2>
-<p>If you face any bugs or issues, or have a suggestion for GitHub for NVDA, please contact me:</p>
+<p>If you face any bugs or issues, or have a suggestion for GitHub for Linda, please contact me:</p>
 <ul>
 <li>Email: <a href="mailto:Mahadeesh18@gmail.com">Mahadeesh18@gmail.com</a></li>
 <li>GitHub profile: <a href="https://github.com/Mahadeesh18">https://github.com/Mahadeesh18</a></li>
-<li>Source code and issue tracker: <a href="https://github.com/Mahadeesh18/githubForNVDA">https://github.com/Mahadeesh18/githubForNVDA</a></li>
+<li>Source code and issue tracker: <a href="https://github.com/Mahadeesh18/githubForLinda">https://github.com/Mahadeesh18/githubForLinda</a></li>
 </ul>
 </body>
 </html>
