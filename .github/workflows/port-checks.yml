@@ -1,4 +1,4 @@
-name: Port checks and preview build
+name: Port checks and Linda test package
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
       task:
         description: What to run
         required: true
-        default: build
+        default: all
         type: choice
         options:
           - check
@@ -41,7 +41,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Compile all Python modules
+      - name: Compile all Python modules and run unit tests
         run: |
           python -m compileall -q globalPlugins tests
           python -m unittest discover -s tests -v
@@ -60,7 +60,7 @@ jobs:
           store = module.LinuxSecretStore()
           print("Linux Secret Service backend initialized:", store._mode)
           PY
-      - name: Validate manifest
+      - name: Validate Linda manifest
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -72,15 +72,20 @@ jobs:
                   continue
               key, _, value = line.partition("=")
               values[key.strip()] = value.strip().strip('"')
-          required = ("name", "version", "minimumNVDAVersion", "lastTestedNVDAVersion")
+          required = ("name", "version", "minimumNVDAVersion", "lastTestedNVDAVersion", "platforms")
           missing = [key for key in required if not values.get(key)]
           if missing:
               raise SystemExit("Missing manifest fields: " + ", ".join(missing))
-          print("Manifest fields look valid.")
+          platforms = {item.strip().lower() for item in values["platforms"].split(",")}
+          if "linux" not in platforms:
+              raise SystemExit("Manifest does not declare Linux support.")
+          if values["name"] != "githubForLinda":
+              raise SystemExit("Unexpected add-on identity: " + values["name"])
+          print("Linda manifest is marked for Linux test installation.")
           PY
 
-  build-preview:
-    name: Build source preview archive
+  build:
+    name: Build and validate installable Linda test package
     if: >-
       github.event_name == 'workflow_dispatch' && (inputs.task == 'build' || inputs.task == 'all') ||
       github.event_name == 'push' && (
@@ -95,17 +100,46 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Compile all Python modules
-        run: python -m compileall -q globalPlugins tests
-      - name: Create preview archive
+      - name: Compile source
+        run: python -m compileall -q globalPlugins
+      - name: Build add-on bundle
         run: |
           mkdir -p dist
-          zip -r "dist/githubForLinda-preview-${GITHUB_SHA::12}.zip" \
-            manifest.ini globalPlugins tests doc LICENSE PORTING.md readme.md
-      - name: Upload preview artifact
+          zip -r "dist/githubForLinda-${GITHUB_SHA::12}.nvda-addon" \
+            manifest.ini globalPlugins doc
+      - name: Validate add-on bundle
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          packages = list(Path("dist").glob("*.nvda-addon"))
+          if len(packages) != 1:
+              raise SystemExit(f"Expected one add-on bundle, found {len(packages)}")
+          package = packages[0]
+          with ZipFile(package) as archive:
+              bad = archive.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt archive member: {bad}")
+              names = set(archive.namelist())
+              required = {
+                  "manifest.ini",
+                  "globalPlugins/githubForLinda/__init__.py",
+                  "globalPlugins/githubForLinda/core.py",
+                  "globalPlugins/githubForLinda/linux_secret.py",
+              }
+              missing = sorted(required - names)
+              if missing:
+                  raise SystemExit("Bundle is missing required files: " + ", ".join(missing))
+              manifest = archive.read("manifest.ini").decode("utf-8")
+              if "platforms = linux" not in manifest:
+                  raise SystemExit("Bundle manifest does not declare Linux.")
+          print(f"Validated {package} ({package.stat().st_size} bytes)")
+          PY
+      - name: Upload installable test package
         uses: actions/upload-artifact@v4
         with:
-          name: githubForLinda-preview-${{ github.sha }}
-          path: dist/*.zip
+          name: githubForLinda-linux-test-${{ github.sha }}
+          path: dist/*.nvda-addon
           if-no-files-found: error
           retention-days: 14
