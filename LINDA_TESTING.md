@@ -5,9 +5,9 @@ This is a controlled test build, not a stable release. The manifest declares Lin
 ## Install
 
 1. Open the latest successful **Port checks and Linda test package** run in the repository's Actions tab.
-2. Download the artifact named `githubForLinda-linux-test-<commit>`.
-3. Extract the downloaded artifact ZIP. Inside it is the actual `.nvda-addon` file.
-4. Install that file through Linda's add-on manager and restart Linda when prompted.
+2. Download the artifact named `githubForLinda-<version>.nvda-addon`.
+3. The artifact is the installable `.nvda-addon` file itself; no ZIP extraction is needed.
+4. Open it with Linda's add-on manager and restart Linda when prompted.
 
 Do not install the source ZIP from the repository's Code menu; it is not the add-on bundle.
 
