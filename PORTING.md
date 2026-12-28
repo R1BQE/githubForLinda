@@ -71,11 +71,11 @@ Use one of these exact markers in the commit subject:
 
 A normal commit without one of these markers does not consume a runner beyond GitHub's skipped workflow event. The workflow can also be started manually from the Actions tab; choose `check`, `build`, or `all`.
 
-The uploaded preview is not an installable Linda add-on. It is a source snapshot for inspection until the platform integration and Linda packaging contract have been verified.
+The build job creates a `.nvda-addon` test bundle containing `manifest.ini`, `globalPlugins`, and `doc`. CI validates the archive structure and Linux platform declaration. This is an installable test package, not a production release; runtime behavior still has to be verified on a real Linda desktop.
 
 ## Linda manifest platform gate
 
-Linda's add-on loader treats a manifest without a `platforms` entry as Windows-only. This fork currently retains the upstream manifest without `platforms = linux`, deliberately preventing Linda from treating the unfinished port as a supported Linux add-on. Add the Linux platform declaration only after the Linux-specific startup, credential storage, UI, and lifecycle paths are implemented and tested.
+Linda's add-on loader treats a manifest without a `platforms` entry as Windows-only. The manifest now declares `platforms = linux` so the add-on manager can install it in Linda for controlled runtime testing. This declaration is necessary to test the port, but it is not evidence that all features work. Do not publish a stable release until the add-on has been loaded, exercised with the screen reader, and cleanly unloaded on Linda.
 
 ## Implemented Linux fixes
 
