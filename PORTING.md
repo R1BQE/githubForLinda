@@ -87,7 +87,7 @@ Linda's add-on loader treats a manifest without a `platforms` entry as Windows-o
 
 ## Linux credential backend implementation
 
-The platform-neutral `TokenStore` is isolated in `globalPlugins/githubForNVDA/credentials.py`. It delegates Linux operations to `linux_secret.py` (libsecret GI or `secret-tool`) and retains DPAPI on Windows.
+The platform-neutral `TokenStore` is isolated in `globalPlugins/githubForLinda/credentials.py`. It delegates Linux operations to `linux_secret.py` (libsecret GI or `secret-tool`) and retains DPAPI on Windows.
 
 Runtime requirements on Debian-family desktops:
 
