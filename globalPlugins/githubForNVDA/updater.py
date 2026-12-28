@@ -1,4 +1,4 @@
-# GitHub for NVDA
+# GitHub for Linda
 # Copyright (C) 2025-2026 Mahadeesh and contributors
 # This file is covered by the GNU General Public License, version 2.
 
@@ -82,7 +82,7 @@ def _install(result):
 			if not addon.isPendingRemove:
 				addon.requestRemove()
 	except Exception:
-		log.error("GitHub for NVDA: update failed", exc_info=True)
+		log.error("GitHub for Linda: update failed", exc_info=True)
 		say(_("The update could not be installed. See the NVDA log."))
 		return
 	finally:
@@ -90,7 +90,7 @@ def _install(result):
 			os.remove(path)
 		except OSError:
 			pass
-	if gui.messageBox(_("Update installed. Restart NVDA now?"), _("GitHub for NVDA"), wx.YES_NO) == wx.YES:
+	if gui.messageBox(_("Update installed. Restart NVDA now?"), _("GitHub for Linda"), wx.YES_NO) == wx.YES:
 		nvdaCore.restart()
 
 
@@ -115,7 +115,7 @@ def check(manual=False):
 			if manual:
 				say(problem or _("You have the latest version."))
 			return
-		text = _("Version {version} of GitHub for NVDA is available. Install it now?").format(version=version)
+		text = _("Version {version} of GitHub for Linda is available. Install it now?").format(version=version)
 		from .notify import alert_sound
 		alert_sound()
 		if gui.messageBox(text, _("Update available"), wx.YES_NO) == wx.YES:
