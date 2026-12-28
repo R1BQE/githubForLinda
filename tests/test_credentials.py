@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 
-MODULE_PATH = Path(__file__).resolve().parents[1] / "globalPlugins" / "githubForNVDA" / "credentials.py"
+MODULE_PATH = Path(__file__).resolve().parents[1] / "globalPlugins" / "githubForLinda" / "credentials.py"
 SPEC = importlib.util.spec_from_file_location("github_for_linda_credentials_test", MODULE_PATH)
 CREDENTIALS = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CREDENTIALS)
