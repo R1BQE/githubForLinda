@@ -10,7 +10,7 @@ import subprocess
 import threading
 
 
-_SCHEMA_NAME = "org.r1bqe.githubForLinda.Token"
+_SCHEMA_NAME = "org.freedesktop.Secret.Generic"
 _ATTRIBUTES = {"application": "githubForLinda", "purpose": "github-personal-access-token"}
 _LABEL = "GitHub for Linda personal access token"
 
