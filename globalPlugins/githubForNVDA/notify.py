@@ -13,6 +13,8 @@ import os
 import re
 import threading
 import time
+import webbrowser
+from pathlib import Path
 import ui
 import wx
 from gui import guiHelper
@@ -1565,6 +1567,16 @@ def show_status(parent):
 # mainmenu.py: The main menu window.
 # ----------------------------------------------------------------------
 
+def open_user_guide(path):
+	"""Open the bundled guide with the desktop's registered browser."""
+	try:
+		if not webbrowser.open(Path(path).resolve().as_uri()):
+			ui.message(_("Could not open the user guide."))
+	except Exception:
+		log.error("GitHub for NVDA: could not open the user guide", exc_info=True)
+		ui.message(_("Could not open the user guide."))
+
+
 def user_guide_path():
 	"""The user guide, doc/en/readme.html inside the add-on. It opens in the browser."""
 	path = addonHandler.getCodeAddon().path
@@ -1613,7 +1625,7 @@ class MainMenuDialog(AccessibleDialog):
 		wx.CallLater(900, feedback.check_replies, self)
 		docs = user_guide_path()
 		if docs:
-			entries.append((_("User Guide in Browser"), lambda: os.startfile(docs) if hasattr(os, "startfile") else None))
+			entries.append((_("User Guide in Browser"), lambda: open_user_guide(docs)))
 		self.entries = entries
 		# The options are one list: Up/Down to move, Enter to open. Exit (Alt+E) is a separate button after it (Tab).
 		self.listbox = wx.ListBox(self, choices=[label for label, _action in entries], size=(400, 300))
