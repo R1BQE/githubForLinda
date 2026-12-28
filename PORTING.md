@@ -59,3 +59,21 @@ Linda's source includes `linuxPlatform.ownGui`, which adapts NVDA's wx-based dia
 - Keep upstream copyright and GPL-2.0 notices. Mark modified source files with a clear change notice and date as required by GPL-2.0.
 - Do not claim compatibility or publish an installable release until it has been tested on Linda.
 - Keep this document and the user-facing README current as the port progresses.
+
+## CI and preview builds
+
+The workflow `.github/workflows/port-checks.yml` is intentionally opt-in on pushes to `main`.
+Use one of these exact markers in the commit subject:
+
+- `[test]` — Python syntax compilation and manifest sanity checks.
+- `[build]` — create and upload a source preview archive; also runs syntax compilation.
+- `[all]` — run both jobs.
+
+A normal commit without one of these markers does not consume a runner beyond GitHub's skipped workflow event. The workflow can also be started manually from the Actions tab; choose `check`, `build`, or `all`.
+
+The uploaded preview is not an installable Linda add-on. It is a source snapshot for inspection until the platform integration and Linda packaging contract have been verified.
+
+## Linda manifest platform gate
+
+Linda's add-on loader treats a manifest without a `platforms` entry as Windows-only. This fork currently retains the upstream manifest without `platforms = linux`, deliberately preventing Linda from treating the unfinished port as a supported Linux add-on. Add the Linux platform declaration only after the Linux-specific startup, credential storage, UI, and lifecycle paths are implemented and tested.
+
