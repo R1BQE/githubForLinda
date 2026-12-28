@@ -1,4 +1,4 @@
-# GitHub for NVDA
+# GitHub for Linda
 # Copyright (C) 2025-2026 Mahadeesh and contributors
 # This file is covered by the GNU General Public License, version 2.
 # See the file LICENSE for more details.
@@ -316,12 +316,12 @@ def play_notification_sound(choice=None, custom_file=None):
 	try:
 		nvwave.playWaveFile(path, asynchronous=True)
 	except Exception:
-		log.debugWarning("GitHub for NVDA: notification sound failed", exc_info=True)
+		log.debugWarning("GitHub for Linda: notification sound failed", exc_info=True)
 		if path != NOTIFICATION_SOUND:
 			try:
 				nvwave.playWaveFile(NOTIFICATION_SOUND, asynchronous=True)
 			except Exception:
-				log.debugWarning("GitHub for NVDA: default notification sound failed", exc_info=True)
+				log.debugWarning("GitHub for Linda: default notification sound failed", exc_info=True)
 
 
 def alert_sound():
@@ -396,7 +396,7 @@ class NotificationMonitor:
 			try:
 				timer.cancel()
 			except Exception:
-				log.debugWarning("GitHub for NVDA: stopping the monitor timer failed", exc_info=True)
+				log.debugWarning("GitHub for Linda: stopping the monitor timer failed", exc_info=True)
 
 	@property
 	def running(self):
@@ -433,7 +433,7 @@ class NotificationMonitor:
 		try:
 			self.check()
 		except Exception:
-			log.error("GitHub for NVDA: notification check failed", exc_info=True)
+			log.error("GitHub for Linda: notification check failed", exc_info=True)
 		finally:
 			self._schedule(self._interval_seconds(), generation)
 
@@ -482,7 +482,7 @@ class NotificationMonitor:
 					if not self._warned or manual:
 						self._warned = True
 						problem = (
-							_("GitHub for NVDA cannot read your notifications. Check that your token has the notifications permission.")
+							_("GitHub for Linda cannot read your notifications. Check that your token has the notifications permission.")
 							if res.code != 401 else _("GitHub rejected your token, so notifications cannot be checked.")
 						)
 				else:
@@ -530,7 +530,7 @@ monitor = NotificationMonitor()
 
 
 # ----------------------------------------------------------------------
-# tokendialog.py: Helpers for the personal access token. The token itself is set in NVDA Settings > GitHub for NVDA.
+# tokendialog.py: Helpers for the personal access token. The token itself is set in NVDA Settings > GitHub for Linda.
 # ----------------------------------------------------------------------
 
 def recommended_scopes():
@@ -567,14 +567,14 @@ def require_token(parent=None):
 	token = load_token()
 	if not token:
 		inform(
-			parent, _("Please set your GitHub Personal Access Token first, in NVDA Settings under GitHub for NVDA."),
+			parent, _("Please set your GitHub Personal Access Token first, in NVDA Settings under GitHub for Linda."),
 			_("Token Required"),
 		)
 	return token
 
 
 # ----------------------------------------------------------------------
-# settings.py: The GitHub for NVDA category in NVDA's Settings dialog.
+# settings.py: The GitHub for Linda category in NVDA's Settings dialog.
 # ----------------------------------------------------------------------
 
 # GitHub's page for making a classic token, with the permissions this add-on needs already ticked.
@@ -605,7 +605,7 @@ def nearest_interval(seconds):
 
 class GitHubSettingsPanel(SettingsPanel):
 	# Translators: the name of the settings category.
-	title = _("GitHub for NVDA")
+	title = _("GitHub for Linda")
 
 	def makeSettings(self, settingsSizer):
 		helper = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
@@ -687,7 +687,7 @@ class GitHubSettingsPanel(SettingsPanel):
 		times = [s for s, _label in TIMES]
 		current = get_pref("activitySeconds")
 		self.activityEvery.SetSelection(times.index(current) if current in times else 1)
-		self.detailedLog = helper.addItem(wx.CheckBox(self, label=_("Write a detailed GitHub for NVDA log")))
+		self.detailedLog = helper.addItem(wx.CheckBox(self, label=_("Write a detailed GitHub for Linda log")))
 		self.detailedLog.SetValue(bool(get_pref("detailedLogOn")))
 		self.autoUpdate = helper.addItem(wx.CheckBox(self, label=_("Automatically check for updates on NVDA startup")))
 		self.autoUpdate.SetValue(bool(get_pref("autoUpdate")))
@@ -1573,7 +1573,7 @@ def open_user_guide(path):
 		if not webbrowser.open(Path(path).resolve().as_uri()):
 			ui.message(_("Could not open the user guide."))
 	except Exception:
-		log.error("GitHub for NVDA: could not open the user guide", exc_info=True)
+		log.error("GitHub for Linda: could not open the user guide", exc_info=True)
 		ui.message(_("Could not open the user guide."))
 
 
@@ -1597,7 +1597,7 @@ def needs_token(parent, action):
 
 class MainMenuDialog(AccessibleDialog):
 	def __init__(self, parent):
-		super().__init__(parent, _("GitHub for NVDA"), (440, 520), resizable=False)
+		super().__init__(parent, _("GitHub for Linda"), (440, 520), resizable=False)
 		sizer = wx.BoxSizer(wx.VERTICAL)
 		sizer.Add(wx.StaticText(self, label=_("&Menu:")), 0, wx.LEFT | wx.RIGHT | wx.TOP, 8)
 		entries = [
