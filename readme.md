@@ -1,8 +1,8 @@
 # GitHub for Linda
 
-This repository is a **work in progress Linux/Linda port** of [githubForNVDA](https://github.com/Mahadeesh18/githubForNVDA).
+This repository is a **Linux/Linda port in early public testing** of [githubForNVDA](https://github.com/Mahadeesh18/githubForNVDA).
 
-<strong>A Linux test package can now be installed in Linda, but the port is **not production-ready**. Secret Service token storage and desktop URL opening have been adapted; plugin startup, wxGTK dialogs, background workers, updater behavior, and screen-reader accessibility still require runtime validation. Install only for testing and report any failure.
+The maintainer has verified that the add-on starts in Linda, saves and retrieves a GitHub token through Secret Service, and successfully retrieves repository details and Issues from the GitHub API. This is an initial runtime check, not full feature validation. The project is **not yet production-ready**: dialogs, background workers, updater behavior, and the complete feature set still need broader testing. Please install for testing, report problems, and avoid relying on it for critical operations.
 
 The goal is to preserve the upstream GitHub functionality while replacing its platform integration with Linda/Linux-native APIs and ensuring full keyboard and screen-reader accessibility.
 
@@ -10,7 +10,7 @@ See [PORTING.md](PORTING.md) for the initial technical audit, known blockers, an
 
 ## Compatibility
 
-- Linda compatibility: **not yet runtime-validated**.
+- Linda compatibility: **initial runtime validation completed on Debian 13 with Linda 2026.3.1; broader compatibility testing is ongoing**.
 - Upstream compatibility: NVDA 2026.1–2026.3.3 (inherited from the source project; not a Linda compatibility claim).
 - License: GPL-2.0.
 
@@ -32,7 +32,7 @@ See [PORTING.md](PORTING.md) for the initial technical audit, known blockers, an
 
 For a keyboard- and screen-reader-first test procedure, see [LINDA_TESTING.md](LINDA_TESTING.md).
 
-A test `.nvda-addon` bundle is produced by GitHub Actions. Open the latest successful run of **Port checks and Linda test package**, download the artifact named `githubForLinda-linux-test-...`, extract the `.nvda-addon` file, then install it through Linda's add-on manager. Restart Linda when prompted. This is a test build, not a stable release. Before testing, make sure a Secret Service provider is running; on Debian, `libsecret-tools` provides the `secret-tool` fallback if Linda cannot load the libsecret GI bindings. If startup fails, disable/remove the add-on from the add-on manager or restore Linda's previous state.
+A versioned `.nvda-addon` test bundle is produced by GitHub Actions. Open the [latest successful package build](https://github.com/R1BQE/githubForLinda/actions/workflows/port-checks.yml), open its Artifacts section, and download `githubForLinda-<version>.nvda-addon`. The artifact is already the installable `.nvda-addon` file: do not extract it. Open it with Linda's add-on manager and restart Linda when prompted. Until a tagged GitHub pre-release is published, Actions is the download source. Before testing, make sure a Secret Service provider is running; on Debian, `libsecret-tools` provides the `secret-tool` fallback if Linda cannot load the libsecret GI bindings. If startup fails, disable/remove the add-on from the add-on manager or restore Linda's previous state.
 
 ## Getting Started
 
