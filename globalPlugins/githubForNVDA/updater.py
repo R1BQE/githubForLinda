@@ -73,8 +73,11 @@ def _install(result):
 		if bundle.manifest["name"] != "githubForLinda":
 			raise ValueError("The downloaded file is a different add-on")
 		from addonHandler import addonVersionCheck
+		if not addonVersionCheck.supportsPlatform(bundle):
+			say(_("This update does not declare support for Linda on this platform."))
+			return
 		if not addonVersionCheck.isAddonCompatible(bundle):
-			say(_("This update is not compatible with your version of NVDA."))
+			say(_("This update is not compatible with your version of Linda."))
 			return
 		old = [a for a in addonHandler.getAvailableAddons() if a.name == "githubForLinda" and not a.isPendingInstall]
 		addonHandler.installAddonBundle(bundle)
