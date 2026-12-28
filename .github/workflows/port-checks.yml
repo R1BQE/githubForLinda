@@ -42,7 +42,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compile all Python modules
-        run: python -m compileall -q globalPlugins
+        run: |
+          python -m compileall -q globalPlugins tests
+          python -m unittest discover -s tests -v
       - name: Validate manifest
         run: |
           python - <<'PY'
