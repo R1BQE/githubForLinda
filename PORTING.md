@@ -83,3 +83,21 @@ Linda's add-on loader treats a manifest without a `platforms` entry as Windows-o
 - The token store is still Windows-DPAPI-backed. This is the next critical integration task; do not enter a GitHub token until the Linux Secret Service backend is implemented and verified.
 
 The first Linux URL-opening change is included in the next opt-in CI validation run.
+
+## Linux credential backend implementation
+
+The Linux token backend is implemented in `globalPlugins/githubForNVDA/linux_secret.py` using the libsecret GI API and the desktop Secret Service. It is selected by `TokenStore` on Linux; Windows continues to use DPAPI.
+
+Runtime requirements on Debian-family desktops:
+
+- `python3-gi` / Linda's PyGObject runtime;
+- `gir1.2-secret-1` (the libsecret GObject Introspection bindings);
+- `libsecret-1-0`;
+- a running Secret Service provider, such as GNOME Keyring or KWallet's Secret Service compatibility.
+
+The backend uses the Secret Service's default collection. GUI-thread operations use libsecret asynchronous calls inside a GLib main loop so an unlock prompt can be handled; worker-thread operations use the synchronous API. If the bindings or service are unavailable, token operations fail closed and log the reason. No plaintext fallback is created.
+
+The old `gh_token.txt` legacy token is migrated only after Secret Service confirms a successful store, then the plaintext file is removed. The Windows DPAPI file `gh_token.dat` is deliberately left untouched on Linux because it cannot be decrypted there.
+
+Unit tests for the backend live in `tests/test_linux_secret.py`; the opt-in CI check runs them without requiring a real desktop keyring.
+
