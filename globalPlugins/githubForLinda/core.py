@@ -17,6 +17,7 @@ import os
 import queueHandler
 import re
 import requests
+import sys
 import threading
 import time
 import tones
@@ -1136,20 +1137,32 @@ def ask_yes_no(parent, message, title=None):
 
 
 def open_url(url):
-	"""Open a web address in the default browser. Only http(s) is allowed."""
-	if url and str(url).lower().startswith(("https://", "http://")):
-		try:
-			opened = webbrowser.open(url)
-		except Exception as e:
-			log.error("GitHub for Linda: could not open the browser", exc_info=True)
-			say(_("Could not open your browser: {error}").format(error=e))
-			return
-		if opened is False:
-			say(_("Could not open your browser. Copy the link and open it yourself."))
-			return
-		say(_("Opening in your browser"))
-	else:
+	"""Open an HTTP(S) address using Linda's desktop browser integration."""
+	if not url or not str(url).lower().startswith(("https://", "http://")):
 		say(_("There is no web address to open."))
+		return
+
+	try:
+		if sys.platform.startswith("linux"):
+			# Linda runs on wxGTK. Its browser launcher uses the desktop's
+			# registered URI handler and does not depend on Python's webbrowser
+			# module finding xdg-open inside Linda's runtime PATH.
+			opened = wx.LaunchDefaultBrowser(url)
+			if opened:
+				say(_("Opening in your browser"))
+				return
+			log.warning("GitHub for Linda: wx.LaunchDefaultBrowser did not open %s", url)
+		# Keep the existing fallback and Windows behavior.
+		opened = webbrowser.open(url)
+	except Exception as e:
+		log.error("GitHub for Linda: could not open the browser", exc_info=True)
+		say(_("Could not open your browser: {error}").format(error=e))
+		return
+
+	if opened is False:
+		say(_("Could not open your browser. Copy the link and open it yourself."))
+		return
+	say(_("Opening in your browser"))
 
 
 # ----------------------------------------------------------------------
