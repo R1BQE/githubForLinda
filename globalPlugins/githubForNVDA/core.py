@@ -641,9 +641,9 @@ class TokenStore:
 				try:
 					# Do not delete gh_token.dat: it may contain a Windows DPAPI
 					# credential which Linux cannot decrypt or safely migrate.
-					removed = self._get_linux_backend().delete()
-					if removed:
-						removed = self._remove(self.legacy_path)
+					# A missing Secret Service item is already a successful deletion.
+					self._get_linux_backend().delete()
+					removed = self._remove(self.legacy_path)
 					self._cache = "" if removed else None
 					return removed
 				except Exception:
