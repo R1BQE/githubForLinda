@@ -23,13 +23,23 @@ The current test build writes startup checkpoints to the Linda log. Search for `
 
 ## Token storage
 
-A running desktop Secret Service provider is required. The add-on prefers libsecret GI bindings and falls back to `secret-tool`. On Debian, the command-line fallback is provided by:
+The add-on stores the token in the desktop Secret Service (GNOME Keyring, KWallet, or another compatible provider). It does not write the token to a plaintext file.
+
+Linda runs in an isolated Nix Python environment. It may therefore be unable to load Debian's `Secret` GI typelib even when the system package is installed. The add-on also searches standard Debian executable locations for `secret-tool`, not only Linda's restricted `PATH`.
+
+Check whether the CLI backend is installed:
 
 ```sh
 command -v secret-tool
 ```
 
-If the command is missing, install `libsecret-tools`. This alone does not provide a keyring service; a Secret Service provider must also be running and unlocked.
+If it is missing, install the Debian client and a Secret Service provider:
+
+```sh
+sudo apt install libsecret-tools gnome-keyring
+```
+
+A Secret Service provider must also be running in the logged-in desktop session and its keyring must be unlocked. Installing `libsecret-tools` alone does not start a provider. After installing, restart Linda so the add-on can detect `secret-tool`.
 
 In the settings panel, enter a test GitHub personal access token with only the permissions needed for the features being tested. Save, close Linda Settings, reopen it, and verify that the token is still present without enabling the option that speaks it aloud. Remove the token through the settings panel after testing. Do not paste the token into logs or issue reports.
 
