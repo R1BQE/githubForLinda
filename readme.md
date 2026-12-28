@@ -10,7 +10,7 @@ See [PORTING.md](PORTING.md) for the initial technical audit, known blockers, an
 
 ## Compatibility
 
-- Linda compatibility: **not implemented or tested yet**.
+- Linda compatibility: **not yet runtime-validated**.
 - Upstream compatibility: NVDA 2026.1–2026.3.3 (inherited from the source project; not a Linda compatibility claim).
 - License: GPL-2.0.
 
@@ -36,9 +36,9 @@ Installation is not available yet. The CI preview archive is a source snapshot, 
 
 ### 1. Open the add-on
 
-Open the NVDA menu > **Preferences** > **GitHub for Linda**.
+Open the Linda menu > **Preferences** > **GitHub for Linda**.
 
-The add-on does not assign any shortcut keys. To add your own, open NVDA menu > **Preferences** > **Input gestures** > _GitHub for Linda_. You can assign keys to these commands:
+The add-on does not assign any shortcut keys. To add your own, open Linda menu > **Preferences** > **Input gestures** > _GitHub for Linda_. You can assign keys to these commands:
 
 - Opens the GitHub for Linda main menu
 - Announces how many unread GitHub notifications you have
@@ -46,7 +46,7 @@ The add-on does not assign any shortcut keys. To add your own, open NVDA menu > 
 
 ### 2. Set up your Personal Access Token
 
-- Open NVDA menu > **Preferences** > **Settings** > **GitHub for Linda**.
+- Open Linda menu > **Preferences** > **Settings** > **GitHub for Linda**.
 - Press **Create new personal access token**. GitHub opens in your browser with the needed permissions already ticked.
 - Copy the token and paste it into **Paste your personal access token**.
 - Press **Test personal access token**, then press **OK** to save.
@@ -170,7 +170,7 @@ Automatic update checks are being redirected to this fork. Installing updates re
 
 ## Settings and Configuration
 
-Open NVDA menu > **Preferences** > **Settings** > **GitHub for Linda**. You can configure:
+Open Linda menu > **Preferences** > **Settings** > **GitHub for Linda**. You can configure:
 
 - Your personal access token.
 - Background notification checks, filters and sounds, including your own `.wav` file.
@@ -180,7 +180,7 @@ Open NVDA menu > **Preferences** > **Settings** > **GitHub for Linda**. You can 
 - The upload progress beep.
 - The download folder.
 - How download counts are sorted, and how often they are checked in the background.
-- **Automatically check for updates on NVDA startup**, and the **Check for updates** button.
+- **Automatically check for updates on Linda startup**, and the **Check for updates** button.
 
 ## Privacy and Safety
 
