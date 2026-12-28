@@ -13,13 +13,13 @@ The upstream implementation is substantial and should be adapted incrementally r
 The current package imports NVDA-only modules throughout its entry point and feature modules:
 
 - `addonHandler`, `globalPluginHandler`, `globalVars`, `scriptHandler`, `gui`, `queueHandler`, `ui`, `tones`, `nvwave`, and `logHandler`.
-- wxPython is used directly for dialogs, controls, settings panels, file/folder choosers, timers, event dispatch, and modal windows.
-- `__init__.py` registers a global plugin, NVDA settings panel, system-tray Preferences menu item, input gestures, startup timers, and background watchers.
+- wxPython is used directly for dialogs, controls, settings panels, file/folder choosers, timers, event dispatch, and modal windows. This is **not automatically a blocker**: Linda ships wxGTK and a Linux-specific `linuxPlatform.ownGui` compatibility layer that repairs important NVDA wx dialog, focus, menu and AT-SPI behavior. We should initially retain wx and validate the add-on against Linda's actual wxGTK runtime instead of prematurely rewriting every dialog.
+- `__init__.py` registers a global plugin, NVDA settings panel, system-tray Preferences menu item, input gestures, startup timers, and background watchers. Linda retains much of the NVDA add-on API, but each of these integration points still needs a runtime test.
 - `notify.py` subclasses NVDA's `SettingsPanel` and uses `guiHelper`, `nvwave`, and NVDA UI speech.
 - `updater.py` installs NVDA add-on bundles through `addonHandler` and uses NVDA restart/message-box APIs.
 - `os.startfile` is used for opening the local user guide and is unavailable on Linux.
 
-These are not isolated imports: many feature modules construct wx dialogs and call NVDA speech or event APIs. Merely changing the add-on manifest or renaming the package will not make the project compatible.
+Many feature modules construct wx dialogs and call NVDA speech or event APIs. Linda is based on NVDA and retains a significant part of that add-on API; it also has Linux-specific wxGTK accessibility repairs. Therefore the right first step is a real compatibility test under Linda, not a blanket replacement of wx. Merely changing the add-on manifest or renaming the package will still not make the project compatible.
 
 ### Credential storage
 
@@ -42,15 +42,15 @@ Some helpers currently live in `core.py` beside Windows token storage and NVDA/w
 
 The port must be tested with Linda's actual accessibility stack and a screen reader, not assumed accessible because wx controls have labels. Every dialog and control must have a meaningful accessible name, predictable focus on open/close, keyboard-only operation, spoken status/error feedback, and no mouse-only actions.
 
-Verify wxPython availability and its AT-SPI behavior in the supported Linda environment before choosing whether to retain wx for the UI. If wx does not expose a reliable accessible tree, use Linda's supported native UI toolkit and keep the GitHub service layer independent of it.
+Linda's source includes `linuxPlatform.ownGui`, which adapts NVDA's wx-based dialogs to wxGTK and fixes label relationships, initial focus, keyboard menus, and other accessibility behavior. Retain the existing wx UI as the leading option, but test every dialog and control used by this add-on with Linda's shipped wxGTK and AT-SPI stack. Only replace individual controls or dialogs where those tests reveal a concrete failure. Keep the GitHub service layer independent of the UI either way.
 
 ## Recommended implementation sequence
 
-1. **Runtime contract:** document Linda's add-on/plugin entry point, lifecycle, settings, speech, UI dispatch, logging, and packaging APIs. Verify which NVDA compatibility modules Linda intentionally supports.
-2. **Portable service layer:** isolate GitHub HTTP/API logic, models, parsing, formatting, and background jobs from NVDA, wx, and Windows dependencies. Add tests that run under ordinary Linux Python.
+1. **Runtime contract:** verify the add-on against Linda's retained NVDA plugin API, add-on loading, lifecycle, settings, speech, wxGTK event loop and packaging. Use Linda's Linux add-on portability checks as an early diagnostic, not as proof that the add-on works.
+2. **Portable service layer:** isolate GitHub HTTP/API logic, models, parsing, formatting, and background jobs from Windows-only dependencies. Add tests that run under ordinary Linux Python.
 3. **Linux integration:** implement secure token storage, config/data/cache paths, URL opening, file dialogs, notifications, sound, and logging using supported Linux/Linda APIs.
-4. **Accessible UI:** port the main menu and common dialog primitives first, then repository browsing/search, then the remaining feature dialogs. Test with keyboard and screen reader after each stage.
-5. **Packaging and lifecycle:** replace NVDA-specific registration/update/install behavior with Linda's actual mechanism. Do not ship an NVDA add-on package under a Linda label.
+4. **Accessible UI:** initially retain wx dialogs and test them against Linda's wxGTK/AT-SPI compatibility layer. Port the main menu and common dialog primitives first, then repository browsing/search, then the remaining feature dialogs. Test with keyboard and screen reader after each stage.
+5. **Packaging and lifecycle:** verify the add-on manifest and package with Linda's actual mechanism. Replace only the NVDA-specific update/install behavior that does not work on Linda; do not ship an NVDA add-on package under a Linda label.
 6. **Feature parity:** port background notifications, activity/download watchers, profile/settings, issues/PRs, releases, gists and Actions; record any feature gaps explicitly.
 
 ## Rules for this fork
