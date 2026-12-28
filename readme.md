@@ -36,17 +36,17 @@ Installation is not available yet. The CI preview archive is a source snapshot, 
 
 ### 1. Open the add-on
 
-Open the NVDA menu > **Preferences** > **GitHub for NVDA**.
+Open the NVDA menu > **Preferences** > **GitHub for Linda**.
 
-The add-on does not assign any shortcut keys. To add your own, open NVDA menu > **Preferences** > **Input gestures** > _GitHub for NVDA_. You can assign keys to these commands:
+The add-on does not assign any shortcut keys. To add your own, open NVDA menu > **Preferences** > **Input gestures** > _GitHub for Linda_. You can assign keys to these commands:
 
-- Opens the GitHub for NVDA main menu
+- Opens the GitHub for Linda main menu
 - Announces how many unread GitHub notifications you have
 - Opens the What's New page
 
 ### 2. Set up your Personal Access Token
 
-- Open NVDA menu > **Preferences** > **Settings** > **GitHub for NVDA**.
+- Open NVDA menu > **Preferences** > **Settings** > **GitHub for Linda**.
 - Press **Create new personal access token**. GitHub opens in your browser with the needed permissions already ticked.
 - Copy the token and paste it into **Paste your personal access token**.
 - Press **Test personal access token**, then press **OK** to save.
@@ -170,7 +170,7 @@ Automatic update checks are being redirected to this fork. Installing updates re
 
 ## Settings and Configuration
 
-Open NVDA menu > **Preferences** > **Settings** > **GitHub for NVDA**. You can configure:
+Open NVDA menu > **Preferences** > **Settings** > **GitHub for Linda**. You can configure:
 
 - Your personal access token.
 - Background notification checks, filters and sounds, including your own `.wav` file.
